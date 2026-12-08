@@ -1,0 +1,2126 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vật lý 1 (1020162) - Đại học Quy Nhơn | Nền tảng học tập tương tác</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- KaTeX for Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    /* 3D Flashcard Flip */
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1); }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #475569; }
+    /* KaTeX overflow protection on mobile */
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-200">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+
+  <div class="min-h-screen flex">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <!-- Brand Header -->
+      <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
+            <i data-lucide="atom" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h1 class="font-bold text-base leading-tight text-slate-900 dark:text-white">Vật lý 1</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Mã HP: 1020162 • QNU</p>
+          </div>
+        </div>
+        <button onclick="toggleSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Nav Links -->
+      <nav class="flex-1 overflow-y-auto p-3 space-y-1">
+        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>Tổng quan & Lộ trình</span>
+        </button>
+        <button onclick="switchTab('lectures')" data-tab="lectures" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>Bài giảng 6 Chương</span>
+        </button>
+        <button onclick="switchTab('labs')" data-tab="labs" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+          <i data-lucide="flask-conical" class="w-4 h-4"></i>
+          <span>Phòng thí nghiệm ảo</span>
+        </button>
+        <button onclick="switchTab('formulas')" data-tab="formulas" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+          <i data-lucide="layers" class="w-4 h-4"></i>
+          <span>Công thức & Flashcard</span>
+        </button>
+        <button onclick="switchTab('practice')" data-tab="practice" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+          <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+          <span>Trắc nghiệm & Tự luận</span>
+        </button>
+        <button onclick="switchTab('grades')" data-tab="grades" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+          <i data-lucide="calculator" class="w-4 h-4"></i>
+          <span>Tính điểm & CLO</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer Progress -->
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span class="font-medium text-slate-600 dark:text-slate-300">Tiến độ 16 buổi</span>
+          <span id="sidebar-progress-text" class="font-bold text-blue-600 dark:text-blue-400">0%</span>
+        </div>
+        <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="sidebar-progress-bar" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-2">CTĐT Công nghệ Kỹ thuật Ô tô</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-30 h-16 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 lg:px-8 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <h2 id="header-title" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate">Tổng quan & Lộ trình 16 buổi học</h2>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3">
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800">
+            <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> 02 Tín chỉ • 32 Tiết
+          </span>
+          <button onclick="toggleDarkMode()" id="theme-toggle" title="Chuyển chế độ Sáng/Tối" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Toast Notification -->
+      <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-xl transition-all">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+        <span id="toast-msg">Đã lưu tiến độ!</span>
+      </div>
+
+      <!-- Dynamic Content Container -->
+      <main id="app-content" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6">
+        <!-- Rendered by JS -->
+      </main>
+    </div>
+  </div>
+
+<script>
+// ============================================================================
+// 1. GLOBAL STATE & PERSISTENCE (localStorage)
+// ============================================================================
+const STORAGE_KEY = 'qnu_physics1_1020162_v1';
+
+const defaultState = {
+  darkMode: false,
+  activeTab: 'dashboard',
+  activeChapter: 1,
+  activeLab: 1,
+  lab3Mode: 'electro', // 'electro' | 'circuit'
+  completedSessions: [],
+  knownFlashcards: [],
+  grades: { cc: 9.0, bt: 8.0, gk: 7.5, ck: 7.5 }
+};
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { ...defaultState };
+    return { ...defaultState, ...JSON.parse(raw) };
+  } catch (e) {
+    return { ...defaultState };
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.remove('hidden');
+  t.classList.add('flex');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => {
+    t.classList.add('hidden');
+    t.classList.remove('flex');
+  }, 2400);
+}
+
+// Safe KaTeX rendering helper
+function renderMath(container = document.body) {
+  if (typeof renderMathInElement === 'function') {
+    try {
+      renderMathInElement(container, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '\\(', right: '\\)', display: false }
+        ],
+        throwOnError: false
+      });
+    } catch (e) {
+      console.warn('KaTeX render warning:', e);
+    }
+  }
+}
+
+// ============================================================================
+// 2. CURRICULUM DATA (16 SESSIONS, 6 CHAPTERS, FORMULAS, QUIZ, ESSAYS)
+// ============================================================================
+const SESSIONS = [
+  { id: 1, week: 1, periods: '1–2', ch: 1, pillar: 'mech', title: 'Mở đầu & 1.1 Động học chất điểm', desc: 'Hệ SI, thứ nguyên, tọa độ, vận tốc, gia tốc tiếp tuyến & pháp tuyến.', milestone: null },
+  { id: 2, week: 2, periods: '3–4', ch: 1, pillar: 'mech', title: '1.2 Động lực học & 1.3 Động lượng', desc: '3 định luật Newton, lực ma sát, lực quán tính, định lý động lượng.', milestone: null },
+  { id: 3, week: 3, periods: '5–6', ch: 1, pillar: 'mech', title: '1.4 Mômen động lượng & Thảo luận C1', desc: 'Mômen lực, định lý mômen động lượng. Thảo luận 1 tiết giải bài tập Newton.', milestone: 'Thảo luận & Bài tập C1 (10%)' },
+  { id: 4, week: 4, periods: '7–8', ch: 2, pillar: 'mech', title: '2.1–2.3 Công, Động năng & Trường lực thế', desc: 'Công, công suất, định lý động năng, thế năng, bảo toàn cơ năng.', milestone: null },
+  { id: 5, week: 5, periods: '9–10', ch: 2, pillar: 'mech', title: '2.4 Phương pháp năng lượng & 2.5 Va chạm', desc: 'Giải bài toán bằng năng lượng, khái niệm và phân loại va chạm.', milestone: null },
+  { id: 6, week: 6, periods: '11–12', ch: 2, pillar: 'mech', title: '2.5 Va chạm (tt) & Thảo luận C2', desc: 'Va chạm đàn hồi xuyên tâm, va chạm mềm. Thảo luận 1 tiết bài tập C2.', milestone: 'Thảo luận & Bài tập C2' },
+  { id: 7, week: 7, periods: '13–14', ch: 3, pillar: 'thermo', title: '3.1–3.3 Nguyên lý I Nhiệt động lực học', desc: 'Khí lý tưởng, nội năng U, công A, nhiệt Q, biểu thức Nguyên lý I.', milestone: null },
+  { id: 8, week: 8, periods: '15–16', ch: 3, pillar: 'thermo', title: '3.4 Các đẳng quá trình & Kiểm tra Giữa kỳ', desc: 'Đẳng tích, đẳng áp, đẳng nhiệt, đoạn nhiệt (Poisson). Kiểm tra Giữa kỳ.', milestone: 'Kiểm tra Giữa kỳ (20%)' },
+  { id: 9, week: 9, periods: '17–18', ch: 4, pillar: 'thermo', title: '4.1–4.2 Nguyên lý II Nhiệt động lực học', desc: 'Hạn chế NL I, quá trình thuận nghịch, máy nhiệt, phát biểu Thomson & Clausius.', milestone: null },
+  { id: 10, week: 10, periods: '19–20', ch: 4, pillar: 'thermo', title: '4.3 Chu trình Carnot & Thảo luận C3–C4', desc: 'Chu trình & định lý Carnot, Entropy. Thảo luận 1 tiết bài tập Nhiệt học.', milestone: 'Thảo luận & Bài tập C3–4' },
+  { id: 11, week: 11, periods: '21–22', ch: 5, pillar: 'elec', title: '5.1–5.2 Mở đầu & Định luật Coulomb', desc: 'Điện tích, định luật Coulomb trong chân không và trong điện môi.', milestone: null },
+  { id: 12, week: 12, periods: '23–24', ch: 5, pillar: 'elec', title: '5.3 Điện trường & Vectơ cường độ E', desc: 'Nguyên lý chồng chất điện trường, lưỡng cực điện và ví dụ tính E.', milestone: null },
+  { id: 13, week: 13, periods: '25–26', ch: 5, pillar: 'elec', title: '5.4 Điện thông & 5.5 Định lý O–G', desc: 'Đường sức, vectơ D, góc khối, Định lý Ostrogradski–Gauss & Phương trình Poisson.', milestone: null },
+  { id: 14, week: 14, periods: '27–28', ch: 5, pillar: 'elec', title: '5.6 Điện thế & 5.7 Liên hệ E và V', desc: 'Công lực tĩnh điện, thế năng, mặt đẳng thế, hệ thức E = -grad(V).', milestone: null },
+  { id: 15, week: 15, periods: '29–30', ch: 6, pillar: 'elec', title: '6.1–6.3 Dòng điện không đổi & Định luật Ohm', desc: 'Cường độ I, mật độ j, Ohm dạng vi phân, suất điện động & mạch có nguồn.', milestone: null },
+  { id: 16, week: 16, periods: '31–32', ch: 6, pillar: 'elec', title: '6.4 Kirchhoff, 6.5 Joule–Lenz & Ôn tập', desc: 'Mạch phân nhánh, công suất & hiệu suất nguồn. Thảo luận C5–6 & Ôn thi cuối kỳ.', milestone: 'Thảo luận C5–6 & Ôn thi (60%)' }
+];
+
+const CHAPTERS = [
+  {
+    id: 1,
+    name: 'Chương 1: Cơ học chất điểm',
+    sessions: 'Buổi 1 – 3 (Tiết 1–6)',
+    pillar: 'Cơ học',
+    summary: 'Trang bị nền tảng về hệ đơn vị SI, động học chất điểm (vận tốc, gia tốc toàn phần), 3 định luật Newton, lực quán tính, định lý động lượng và mômen động lượng.',
+    sections: [
+      {
+        title: 'Mở đầu & 1.1 Động học chất điểm',
+        content: `
+          <p class="mb-2">Hệ đơn vị quốc tế <strong>SI</strong> gồm 7 đơn vị cơ bản (trong Cơ học dùng: mét $\\text{m}$, kilôgam $\\text{kg}$, giây $\\text{s}$).</p>
+          <div class="grid sm:grid-cols-2 gap-3 my-3">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-semibold text-blue-600 dark:text-blue-400 mb-1">Vận tốc & Gia tốc toàn phần</div>
+              $$\\vec{v} = \\frac{d\\vec{r}}{dt}, \\quad \\vec{a} = \\frac{d\\vec{v}}{dt} = \\vec{a}_t + \\vec{a}_n$$
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-semibold text-blue-600 dark:text-blue-400 mb-1">Gia tốc tiếp tuyến & Pháp tuyến</div>
+              $$a_t = \\frac{dv}{dt}, \\quad a_n = \\frac{v^2}{R}, \\quad a = \\sqrt{a_t^2 + a_n^2}$$
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Trong chuyển động tròn bán kính $R$: $v = \\omega R$, $a_t = \\beta R$, $a_n = \\omega^2 R$.</p>
+        `
+      },
+      {
+        title: '1.2 Động lực học chất điểm & Lực quán tính',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><strong>Định luật II Newton:</strong> $\\vec{F} = m\\vec{a} = \\frac{d\\vec{p}}{dt}$ (trong hệ quy chiếu quán tính).</li>
+            <li><strong>Lực ma sát trượt:</strong> $F_{ms} = \\mu N$ (ngược chiều chuyển động tương đối).</li>
+            <li><strong>Lực đàn hồi (Hooke):</strong> $\\vec{F}_{đh} = -k\\Delta\\vec{l}$.</li>
+            <li><strong>Lực quán tính:</strong> Trong hệ quy chiếu chuyển động có gia tốc $\\vec{a}_0$ so với hệ quán tính, xuất hiện lực quán tính $\\vec{F}_{qt} = -m\\vec{a}_0$.</li>
+          </ul>
+        `
+      },
+      {
+        title: '1.3 Động lượng & 1.4 Mômen động lượng',
+        content: `
+          <div class="grid sm:grid-cols-2 gap-3 my-2">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-1">Định lý biến thiên động lượng</div>
+              $$\\Delta\\vec{p} = \\vec{p}_2 - \\vec{p}_1 = \\int_{t_1}^{t_2} \\vec{F}\\,dt$$
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Hệ cô lập ($\\sum\\vec{F}_{ngoại} = 0$): $\\vec{p} = \\text{const}$.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-1">Định lý mômen động lượng</div>
+              $$\\vec{L} = \\vec{r} \\times \\vec{p}, \\quad \\vec{M} = \\vec{r} \\times \\vec{F}, \\quad \\frac{d\\vec{L}}{dt} = \\vec{M}$$
+            </div>
+          </div>
+        `
+      }
+    ],
+    pitfalls: [
+      'Nhầm lẫn giữa gia tốc tiếp tuyến $a_t = dv/dt$ (đặc trưng thay đổi độ lớn vận tốc) với gia tốc toàn phần $a = |d\\vec{v}/dt|$. Trong chuyển động tròn đều $a_t = 0$ nhưng $a = a_n = v^2/R \\neq 0$.',
+      'Quên chiếu phương trình vectơ định luật II Newton lên các trục tọa độ phù hợp (ví dụ trục song song và vuông góc mặt phẳng nghiêng).',
+      'Đưa lực quán tính vào hệ quy chiếu quán tính (lực quán tính chỉ tồn tại khi xét trong hệ quy chiếu phi quán tính).'
+    ],
+    example: {
+      problem: 'Một ô tô khối lượng $m = 1200\\text{ kg}$ chuyển động trên đường tròn nằm ngang bán kính $R = 50\\text{ m}$ với phương trình quãng đường $s = 2t + 0{,}5t^2$ (SI). Tính độ lớn gia tốc toàn phần và lực ma sát nghỉ giữ xe không trượt tại thời điểm $t = 4\\text{ s}$.',
+      solution: `
+        <p><strong>Bước 1:</strong> Tính vận tốc và gia tốc tiếp tuyến tại $t = 4\\text{ s}$:</p>
+        $$v = \\frac{ds}{dt} = 2 + t \\Rightarrow v(4) = 2 + 4 = 6\\text{ m/s}$$
+        $$a_t = \\frac{dv}{dt} = 1\\text{ m/s}^2$$
+        <p><strong>Bước 2:</strong> Tính gia tốc pháp tuyến và gia tốc toàn phần:</p>
+        $$a_n = \\frac{v^2}{R} = \\frac{6^2}{50} = 0{,}72\\text{ m/s}^2$$
+        $$a = \\sqrt{a_t^2 + a_n^2} = \\sqrt{1^2 + 0{,}72^2} \\approx 1{,}232\\text{ m/s}^2$$
+        <p><strong>Bước 3:</strong> Lực ma sát nghỉ đóng vai trò cung cấp hợp lực theo phương ngang:</p>
+        $$F_{ms} = m \\cdot a = 1200 \\times 1{,}232 \\approx 1478{,}6\\text{ N}$$
+      `
+    }
+  },
+  {
+    id: 2,
+    name: 'Chương 2: Cơ năng & Trường lực thế',
+    sessions: 'Buổi 4 – 6 (Tiết 7–12)',
+    pillar: 'Cơ học',
+    summary: 'Phương pháp năng lượng trong cơ học: công, công suất, định lý động năng, trường lực thế, định luật bảo toàn cơ năng và phân tích bài toán va chạm đàn hồi/mềm.',
+    sections: [
+      {
+        title: '2.1 Công, Công suất & 2.2 Định lý Động năng',
+        content: `
+          <div class="grid sm:grid-cols-2 gap-3 my-2">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-semibold text-blue-600 dark:text-blue-400 mb-1">Công nguyên tố & Công suất</div>
+              $$dA = \\vec{F}\\cdot d\\vec{r} = F\\,ds\\cos\\alpha, \\quad P = \\frac{dA}{dt} = \\vec{F}\\cdot\\vec{v}$$
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-semibold text-blue-600 dark:text-blue-400 mb-1">Định lý biến thiên động năng</div>
+              $$W_{đ2} - W_{đ1} = \\frac{1}{2}mv_2^2 - \\frac{1}{2}mv_1^2 = A_{ngoại\\ lực}$$
+            </div>
+          </div>
+        `
+      },
+      {
+        title: '2.3 Trường lực thế & Bảo toàn cơ năng',
+        content: `
+          <p class="text-sm mb-2"><strong>Lực thế</strong> (trọng lực, lực đàn hồi, lực tĩnh điện) có công không phụ thuộc dạng đường đi, chỉ phụ thuộc điểm đầu và điểm cuối: $A_{12} = W_{t1} - W_{t2}$.</p>
+          $$W = W_đ + W_t = \\text{const} \\quad (\\text{khi chỉ có lực thế sinh công})$$
+          <p class="text-sm text-slate-600 dark:text-slate-300">Nếu có lực không thế (ma sát, lực cản): $\\Delta W = W_2 - W_1 = A_{\\text{không thế}}$.</p>
+        `
+      },
+      {
+        title: '2.5 Bài toán va chạm (Đàn hồi xuyên tâm & Mềm)',
+        content: `
+          <ul class="list-disc pl-5 space-y-2 text-sm">
+            <li><strong>Va chạm đàn hồi xuyên tâm:</strong> Bảo toàn cả động lượng và động năng. Vận tốc sau va chạm:
+              $$v_1' = \\frac{(m_1 - m_2)v_1 + 2m_2v_2}{m_1 + m_2}, \\quad v_2' = \\frac{(m_2 - m_1)v_2 + 2m_1v_1}{m_1 + m_2}$$
+            </li>
+            <li><strong>Va chạm mềm (hoàn toàn không đàn hồi):</strong> Chỉ bảo toàn động lượng; hai vật dính vào nhau chuyển động với cùng vận tốc:
+              $$v' = \\frac{m_1v_1 + m_2v_2}{m_1 + m_2}, \\quad Q = \\Delta W_đ = \\frac{1}{2}\\frac{m_1m_2}{m_1+m_2}(v_1 - v_2)^2$$
+            </li>
+          </ul>
+        `
+      }
+    ],
+    pitfalls: [
+      'Áp dụng định luật bảo toàn cơ năng khi vẫn còn lực ma sát (trong trường hợp này phải dùng $\\Delta W = A_{ms} < 0$).',
+      'Quên xét dấu đại số của vận tốc $v_1, v_2$ khi hai vật chuyển động ngược chiều nhau trong bài toán va chạm 1D.',
+      'Nhầm lẫn rằng va chạm mềm bảo toàn động năng (thực tế một phần động năng đã chuyển hóa thành nhiệt lượng $Q$).'
+    ],
+    example: {
+      problem: 'Quả cầu $m_1 = 2\\text{ kg}$ chuyển động với vận tốc $v_1 = 6\\text{ m/s}$ đến va chạm xuyên tâm với quả cầu $m_2 = 4\\text{ kg}$ đang đứng yên. Tính vận tốc sau va chạm và nhiệt lượng tỏa ra trong 2 trường hợp: (a) Va chạm đàn hồi, (b) Va chạm mềm.',
+      solution: `
+        <p><strong>(a) Va chạm đàn hồi ($v_2 = 0$):</strong></p>
+        $$v_1' = \\frac{(2 - 4)\\cdot 6 + 0}{2 + 4} = -2\\text{ m/s} \\text{ (bật ngược lại)}$$
+        $$v_2' = \\frac{0 + 2\\cdot 2\\cdot 6}{2 + 4} = 4\\text{ m/s}, \\quad Q = 0\\text{ J}$$
+        <p><strong>(b) Va chạm mềm:</strong></p>
+        $$v' = \\frac{2\\cdot 6 + 0}{2 + 4} = 2\\text{ m/s}$$
+        $$Q = \\frac{1}{2}\\frac{m_1 m_2}{m_1+m_2}(v_1 - v_2)^2 = \\frac{1}{2}\\cdot\\frac{2\\cdot 4}{6}\\cdot 6^2 = 24\\text{ J}$$
+      `
+    }
+  },
+  {
+    id: 3,
+    name: 'Chương 3: Nguyên lý I Nhiệt động lực học',
+    sessions: 'Buổi 7 – 8 (Tiết 13–16)',
+    pillar: 'Nhiệt học',
+    summary: 'Phương trình trạng thái khí lý tưởng, nội năng khí lý tưởng, phát biểu và quy ước dấu Nguyên lý I NĐLH, cùng 4 quá trình cân bằng cơ bản.',
+    sections: [
+      {
+        title: '3.1 Khí lý tưởng & 3.2 Nội năng',
+        content: `
+          <div class="grid sm:grid-cols-2 gap-3 my-2">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-semibold text-orange-600 dark:text-orange-400 mb-1">Phương trình Clapeyron–Mendeleev</div>
+              $$pV = nRT = \\frac{m}{\\mu}RT$$
+              <p class="text-xs text-slate-500 mt-1">$R = 8{,}31\\text{ J/(mol}\\cdot\\text{K)}$</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-semibold text-orange-600 dark:text-orange-400 mb-1">Nội năng khí lý tưởng</div>
+              $$U = \\frac{i}{2}nRT \\Rightarrow \\Delta U = \\frac{i}{2}nR\\Delta T = nC_V\\Delta T$$
+              <p class="text-xs text-slate-500 mt-1">$i=3$ (đơn), $i=5$ (lưỡng), $i=6$ (đa nguyên tử)</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: '3.3 Nguyên lý I NĐLH (Quy ước giáo trình Lương Duyên Bình)',
+        content: `
+          <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 mb-3">
+            $$Q = \\Delta U + A \\quad \\text{hoặc dạng vi phân: } \\delta Q = dU + \\delta A = dU + p\\,dV$$
+            <p class="text-xs mt-1 text-amber-900 dark:text-amber-200"><strong>Quy ước dấu:</strong> $Q > 0$ hệ nhận nhiệt; $A > 0$ hệ sinh công (dãn nở $dV > 0$); $A < 0$ hệ nhận công (bị nén $dV < 0$).</p>
+          </div>
+          <p class="text-sm">Nhiệt dung mol đẳng tích & đẳng áp: $C_V = \\frac{i}{2}R$, $C_p = C_V + R = \\frac{i+2}{2}R$, hệ số đoạn nhiệt $\\gamma = \\frac{C_p}{C_V} = \\frac{i+2}{i}$.</p>
+        `
+      },
+      {
+        title: '3.4 Bốn quá trình cân bằng của khí lý tưởng',
+        content: `
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400">
+                  <th class="py-2 pr-3">Quá trình</th>
+                  <th class="py-2 px-3">Phương trình</th>
+                  <th class="py-2 px-3">Công khí sinh $A$</th>
+                  <th class="py-2 pl-3">Nhiệt lượng $Q$</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr><td class="py-2 pr-3 font-medium">Đẳng tích</td><td class="py-2 px-3">$V = \\text{const}$</td><td class="py-2 px-3">$0$</td><td class="py-2 pl-3">$\\Delta U = nC_V\\Delta T$</td></tr>
+                <tr><td class="py-2 pr-3 font-medium">Đẳng áp</td><td class="py-2 px-3">$p = \\text{const}$</td><td class="py-2 px-3">$p(V_2 - V_1) = nR\\Delta T$</td><td class="py-2 pl-3">$nC_p\\Delta T$</td></tr>
+                <tr><td class="py-2 pr-3 font-medium">Đẳng nhiệt</td><td class="py-2 px-3">$T = \\text{const}$</td><td class="py-2 px-3">$nRT\\ln\\frac{V_2}{V_1}$</td><td class="py-2 pl-3">$Q = A$ ($\\Delta U = 0$)</td></tr>
+                <tr><td class="py-2 pr-3 font-medium">Đoạn nhiệt</td><td class="py-2 px-3">$pV^\\gamma = \\text{const}$</td><td class="py-2 px-3">$-\\Delta U = \\frac{p_1V_1 - p_2V_2}{\\gamma - 1}$</td><td class="py-2 pl-3">$0$</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      }
+    ],
+    pitfalls: [
+      'Quên đổi nhiệt độ từ độ C ($^\\circ\\text{C}$) sang Kelvin ($T(\\text{K}) = t(^\\circ\\text{C}) + 273$) khi thay vào công thức $pV = nRT$ hoặc $A = nRT\\ln(V_2/V_1)$.',
+      'Nhầm lẫn bậc tự do $i$: khí Nitơ ($N_2$), Ôxy ($O_2$), không khí là khí lưỡng nguyên tử ($i = 5, \\gamma = 1{,}4$); khí Heli ($He$), Argon ($Ar$) là đơn nguyên tử ($i = 3, \\gamma = 1{,}67$).',
+      'Nhầm dấu của công $A$ khi khí bị nén ($V_2 < V_1 \\Rightarrow A < 0$).'
+    ],
+    example: {
+      problem: 'Có $n = 2\\text{ mol}$ khí lưỡng nguyên tử ($i = 5$) ở nhiệt độ $T_1 = 300\\text{ K}$ dãn nở đẳng áp sao cho thể tích tăng gấp đôi ($V_2 = 2V_1$). Tính công $A$, độ biến thiên nội năng $\\Delta U$ và nhiệt lượng $Q$ khí nhận được.',
+      solution: `
+        <p><strong>Bước 1:</strong> Vì quá trình đẳng áp nên $\\frac{V_2}{V_1} = \\frac{T_2}{T_1} = 2 \\Rightarrow T_2 = 600\\text{ K}$, $\\Delta T = 300\\text{ K}$.</p>
+        <p><strong>Bước 2:</strong> Tính các đại lượng năng lượng (với $R = 8{,}31\\text{ J/mol}\\cdot\\text{K}$):</p>
+        $$A = nR\\Delta T = 2 \\times 8{,}31 \\times 300 = 4986\\text{ J}$$
+        $$\\Delta U = \\frac{5}{2}nR\\Delta T = 2{,}5 \\times 4986 = 12465\\text{ J}$$
+        $$Q = \\Delta U + A = 12465 + 4986 = 17451\\text{ J}$$
+      `
+    }
+  },
+  {
+    id: 4,
+    name: 'Chương 4: Nguyên lý II Nhiệt động lực học',
+    sessions: 'Buổi 9 – 10 (Tiết 17–20)',
+    pillar: 'Nhiệt học',
+    summary: 'Hạn chế của Nguyên lý I, quá trình thuận nghịch, máy nhiệt, phát biểu Thomson & Clausius, Chu trình Carnot, Định lý Carnot và hàm trạng thái Entropy.',
+    sections: [
+      {
+        title: '4.1 Hạn chế NL I & 4.2 Máy nhiệt, Phát biểu Nguyên lý II',
+        content: `
+          <p class="text-sm mb-2">Nguyên lý I chỉ khẳng định bảo toàn năng lượng nhưng không cho biết chiều diễn biến của quá trình nhiệt và điều kiện chuyển hóa nhiệt thành công.</p>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><strong>Phát biểu Thomson (Kelvin–Planck):</strong> Không thể chế tạo động cơ nhiệt hoạt động tuần hoàn biến đổi toàn bộ nhiệt lượng nhận từ một nguồn duy nhất thành công cơ học.</li>
+            <li><strong>Phát biểu Clausius:</strong> Nhiệt không thể tự truyền từ vật lạnh sang vật nóng hơn.</li>
+            <li><strong>Hiệu suất động cơ nhiệt:</strong> $\\eta = \\frac{A}{Q_1} = \\frac{Q_1 - |Q_2|}{Q_1} = 1 - \\frac{|Q_2|}{Q_1} < 1$.</li>
+          </ul>
+        `
+      },
+      {
+        title: '4.3 Chu trình Carnot, Định lý Carnot & Entropy',
+        content: `
+          <p class="text-sm mb-2"><strong>Chu trình Carnot thuận nghịch</strong> gồm 2 quá trình đẳng nhiệt ($T_1$ nóng, $T_2$ lạnh) và 2 quá trình đoạn nhiệt xen kẽ.</p>
+          <div class="grid sm:grid-cols-2 gap-3 my-2">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-semibold text-rose-600 dark:text-rose-400 mb-1">Định lý Carnot</div>
+              $$\\eta_{\\text{Carnot}} = 1 - \\frac{T_2}{T_1} \\ge \\eta_{\\text{bất kỳ}}$$
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-semibold text-rose-600 dark:text-rose-400 mb-1">Bất đẳng thức Clausius & Entropy</div>
+              $$\\oint \\frac{\\delta Q}{T} \\le 0, \\quad dS = \\frac{\\delta Q_{tn}}{T}$$
+              <p class="text-xs text-slate-500 mt-1">Hệ cô lập: $\\Delta S \\ge 0$ (Nguyên lý tăng Entropy).</p>
+            </div>
+          </div>
+          <p class="text-sm">Độ biến thiên Entropy của khí lý tưởng: $\\Delta S = nC_V\\ln\\frac{T_2}{T_1} + nR\\ln\\frac{V_2}{V_1}$.</p>
+        `
+      }
+    ],
+    pitfalls: [
+      'Dùng nhiệt độ độ C trong công thức hiệu suất Carnot $\\eta = 1 - T_2/T_1$ (bắt buộc phải đổi sang độ K).',
+      'Nhầm lẫn giữa động cơ nhiệt ($\\eta = A/Q_1 < 1$) và máy làm lạnh (hệ số làm lạnh $\\varepsilon = |Q_2|/A$ có thể lớn hơn 1).',
+      'Quên rằng $Q_1$ là tổng nhiệt lượng hệ <em>nhận vào</em> (các quá trình có $Q > 0$) chứ không phải tổng đại số $Q$ cả chu trình.'
+    ],
+    example: {
+      problem: 'Một động cơ nhiệt hoạt động theo chu trình Carnot thuận nghịch giữa nguồn nóng $t_1 = 227^\\circ\\text{C}$ và nguồn lạnh $t_2 = 27^\\circ\\text{C}$. Trong mỗi chu trình, tác nhân nhận nhiệt lượng $Q_1 = 2000\\text{ J}$ từ nguồn nóng. Tính hiệu suất, công sinh ra $A$ và nhiệt lượng nhả cho nguồn lạnh $|Q_2|$.',
+      solution: `
+        <p><strong>Bước 1:</strong> Đổi nhiệt độ sang Kelvin: $T_1 = 227 + 273 = 500\\text{ K}$; $T_2 = 27 + 273 = 300\\text{ K}$.</p>
+        <p><strong>Bước 2:</strong> Tính hiệu suất Carnot:</p>
+        $$\\eta = 1 - \\frac{T_2}{T_1} = 1 - \\frac{300}{500} = 0{,}4 = 40\\%$$
+        <p><strong>Bước 3:</strong> Tính công sinh ra và nhiệt nhả cho nguồn lạnh:</p>
+        $$A = \\eta Q_1 = 0{,}4 \\times 2000 = 800\\text{ J}$$
+        $$|Q_2| = Q_1 - A = 2000 - 800 = 1200\\text{ J}$$
+      `
+    }
+  },
+  {
+    id: 5,
+    name: 'Chương 5: Trường tĩnh điện',
+    sessions: 'Buổi 11 – 14 (Tiết 21–28)',
+    pillar: 'Điện học',
+    summary: 'Định luật Coulomb, vectơ cường độ điện trường E, vectơ cảm ứng điện D, điện thông, Định lý Ostrogradski–Gauss (O–G), điện thế V và liên hệ E = -grad(V).',
+    sections: [
+      {
+        title: '5.2 Định luật Coulomb & 5.3 Cường độ điện trường E',
+        content: `
+          <div class="grid sm:grid-cols-2 gap-3 my-2">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-semibold text-cyan-600 dark:text-cyan-400 mb-1">Định luật Coulomb</div>
+              $$F = \\frac{|q_1 q_2|}{4\\pi\\varepsilon_0 \\varepsilon r^2} = k\\frac{|q_1 q_2|}{\\varepsilon r^2}$$
+              <p class="text-xs text-slate-500 mt-1">$k = 9\\times 10^9\\text{ N}\\cdot\\text{m}^2/\\text{C}^2$, $\\varepsilon_0 = 8{,}86\\times 10^{-12}\\text{ F/m}$</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-semibold text-cyan-600 dark:text-cyan-400 mb-1">Cường độ điện trường & Nguyên lý chồng chất</div>
+              $$\\vec{E} = \\frac{\\vec{F}}{q_0}, \\quad \\vec{E} = \\sum_i \\vec{E}_i$$
+            </div>
+          </div>
+        `
+      },
+      {
+        title: '5.4–5.5 Định lý Ostrogradski – Gauss (O–G) & Ứng dụng',
+        content: `
+          <p class="text-sm mb-2">Vectơ cảm ứng điện $\\vec{D} = \\varepsilon_0\\varepsilon\\vec{E}$. Điện thông gửi qua mặt kín $(S)$ bằng tổng đại số điện tích nằm trong mặt kín đó:</p>
+          $$\\Phi_D = \\oint_S \\vec{D}\\cdot d\\vec{S} = \\sum q_i \\quad \\text{(Dạng vi phân: } \\text{div}\\vec{D} = \\rho, \\; \\nabla^2 V = -\\frac{\\rho}{\\varepsilon_0\\varepsilon}\\text{)}$$
+          <ul class="list-disc pl-5 space-y-1 text-sm mt-2">
+            <li><strong>Mặt cầu tích điện đều $Q$ bán kính $R$:</strong> Bên trong ($r < R$): $E = 0$; Bên ngoài ($r \\ge R$): $E = \\frac{|Q|}{4\\pi\\varepsilon_0\\varepsilon r^2}$.</li>
+            <li><strong>Dây thẳng dài vô hạn mật độ $\\lambda$:</strong> $E = \\frac{|\\lambda|}{2\\pi\\varepsilon_0\\varepsilon r}$.</li>
+            <li><strong>Mặt phẳng rộng vô hạn mật độ $\\sigma$:</strong> $E = \\frac{|\\sigma|}{2\\varepsilon_0\\varepsilon}$.</li>
+          </ul>
+        `
+      },
+      {
+        title: '5.6 Điện thế V & 5.7 Liên hệ giữa E và V',
+        content: `
+          $$V = \\frac{q}{4\\pi\\varepsilon_0\\varepsilon r}, \\quad A_{MN} = q(V_M - V_N) = qU_{MN}$$
+          $$\\vec{E} = -\\text{grad}\\,V = -\\left(\\frac{\\partial V}{\\partial x}\\vec{i} + \\frac{\\partial V}{\\partial y}\\vec{j} + \\frac{\\partial V}{\\partial z}\\vec{k}\\right)$$
+        `
+      }
+    ],
+    pitfalls: [
+      'Cộng đại số trực tiếp độ lớn cường độ điện trường thay vì cộng vectơ $\\vec{E} = \\vec{E}_1 + \\vec{E}_2$ (trong khi điện thế $V = \\sum V_i$ là đại lượng vô hướng có xét dấu điện tích).',
+      'Quên hằng số điện môi $\\varepsilon$ ở mẫu số khi bài toán đặt điện tích trong môi trường điện môi.',
+      'Nhầm dấu trong công thức liên hệ $\\vec{E} = -\\text{grad}\\,V$: vectơ $\\vec{E}$ luôn hướng theo chiều <em>giảm</em> của điện thế $V$.'
+    ],
+    example: {
+      problem: 'Một dây thẳng dài vô hạn tích điện đều với mật độ điện dài $\\lambda = 4\\times 10^{-8}\\text{ C/m}$ đặt trong không khí ($\\varepsilon = 1$). Tính cường độ điện trường $E$ tại điểm M cách dây $r = 10\\text{ cm}$ và hiệu điện thế giữa hai điểm M ($r_1 = 10\\text{ cm}$) và N ($r_2 = 20\\text{ cm}$).',
+      solution: `
+        <p><strong>Bước 1:</strong> Áp dụng kết quả Định lý O–G cho dây dài vô hạn:</p>
+        $$E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r} = \\frac{2k\\lambda}{r} = \\frac{2 \\times 9\\times 10^9 \\times 4\\times 10^{-8}}{0{,}1} = 7200\\text{ V/m}$$
+        <p><strong>Bước 2:</strong> Hiệu điện thế giữa M và N:</p>
+        $$U_{MN} = V_M - V_N = \\int_{r_1}^{r_2} E\\,dr = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\frac{r_2}{r_1} = 2k\\lambda\\ln\\frac{0{,}2}{0{,}1} \\approx 720 \\times 0{,}693 \\approx 499\\text{ V}$$
+      `
+    }
+  },
+  {
+    id: 6,
+    name: 'Chương 6: Dòng điện không đổi',
+    sessions: 'Buổi 15 – 16 (Tiết 29–32)',
+    pillar: 'Điện học',
+    summary: 'Cường độ & mật độ dòng điện, Định luật Ohm dạng tích phân và vi phân, suất điện động nguồn, 2 định luật Kirchhoff cho mạch phân nhánh, định luật Joule–Lenz và công suất cực đại.',
+    sections: [
+      {
+        title: '6.1–6.2 Cường độ dòng điện & Định luật Ohm',
+        content: `
+          <div class="grid sm:grid-cols-2 gap-3 my-2">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-1">Dòng điện & Mật độ dòng</div>
+              $$I = \\frac{dq}{dt}, \\quad \\vec{j} = \\sigma\\vec{E}, \\quad I = \\int_S \\vec{j}\\cdot d\\vec{S}$$
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-1">Định luật Ohm & Điện trở</div>
+              $$I = \\frac{U}{R}, \\quad R = \\rho\\frac{l}{S}, \\quad \\sigma = \\frac{1}{\\rho}$$
+            </div>
+          </div>
+        `
+      },
+      {
+        title: '6.3 Mạch có nguồn & 6.4 Định luật Kirchhoff',
+        content: `
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><strong>Đoạn mạch có nguồn (đi từ A đến B):</strong> $I_{AB} = \\frac{V_A - V_B + \\sum \\mathcal{E}}{\\sum (R + r)}$.</li>
+            <li><strong>Mạch kín đơn giản:</strong> $I = \\frac{\\mathcal{E}}{R + r}$, hiệu điện thế mạch ngoài $U = \\mathcal{E} - Ir$.</li>
+            <li><strong>Định luật Kirchhoff 1 (Nút):</strong> Tổng đại số các dòng điện tại một nút bằng 0: $\\sum I_k = 0$.</li>
+            <li><strong>Định luật Kirchhoff 2 (Vòng kín):</strong> Trong một vòng kín bất kỳ, tổng đại số độ giảm thế bằng tổng đại số suất điện động: $\\sum I_k R_k = \\sum \\mathcal{E}_k$.</li>
+          </ul>
+        `
+      },
+      {
+        title: '6.5 Định luật Joule–Lenz, Công suất & Hiệu suất nguồn',
+        content: `
+          $$Q = I^2 R t, \\quad P_{\\text{ngoài}} = I^2 R = \\frac{\\mathcal{E}^2 R}{(R + r)^2}, \\quad H = \\frac{U}{\\mathcal{E}} = \\frac{R}{R + r}$$
+          <p class="text-sm mt-1 text-emerald-700 dark:text-emerald-400 font-medium">Công suất mạch ngoài đạt cực đại khi $R = r$: $P_{\\max} = \\frac{\\mathcal{E}^2}{4r}$ (khi đó hiệu suất $H = 50\\%$).</p>
+        `
+      }
+    ],
+    pitfalls: [
+      'Sai quy ước dấu khi viết phương trình Kirchhoff 2: nếu chiều dòng điện $I$ cùng chiều đi vòng chọn trước thì $IR$ lấy dấu $(+)$, ngược chiều lấy dấu $(-)$; nếu đi qua nguồn từ cực $(-)$ sang $(+)$ thì $\\mathcal{E}$ lấy dấu $(+)$.',
+      'Nhầm lẫn giữa công suất toàn phần của nguồn ($P_{ng} = \\mathcal{E}I$) và công suất tiêu thụ ở mạch ngoài ($P = UI = I^2R$).',
+      'Nhầm giữa điện trở suất $\\rho$ và độ dẫn điện $\\sigma = 1/\\rho$.'
+    ],
+    example: {
+      problem: 'Một nguồn điện có suất điện động $\\mathcal{E} = 12\\text{ V}$, điện trở trong $r = 2\\,\\Omega$ mắc với biến trở $R$. (a) Tính $I, U, P, H$ khi $R = 4\\,\\Omega$. (b) Tìm $R$ để công suất mạch ngoài cực đại và tính $P_{\\max}$.',
+      solution: `
+        <p><strong>(a) Khi $R = 4\\,\\Omega$:</strong></p>
+        $$I = \\frac{\\mathcal{E}}{R+r} = \\frac{12}{4+2} = 2\\text{ A}, \\quad U = IR = 8\\text{ V}$$
+        $$P = UI = 16\\text{ W}, \\quad H = \\frac{R}{R+r} = \\frac{4}{6} \\approx 66{,}7\\%$$
+        <p><strong>(b) Công suất mạch ngoài cực đại:</strong></p>
+        <p>Đạt được khi $R = r = 2\\,\\Omega$. Khi đó:</p>
+        $$P_{\\max} = \\frac{\\mathcal{E}^2}{4r} = \\frac{12^2}{4\\times 2} = 18\\text{ W}$$
+      `
+    }
+  }
+];
+
+const FORMULAS = [
+  { id: 'f1', ch: 1, title: 'Gia tốc toàn phần', formula: '$a = \\sqrt{a_t^2 + a_n^2}, \\; a_t = \\frac{dv}{dt}, \\; a_n = \\frac{v^2}{R}$', desc: 'Tổng hợp gia tốc tiếp tuyến và gia tốc pháp tuyến' },
+  { id: 'f2', ch: 1, title: 'Định luật II Newton', formula: '$\\vec{F} = m\\vec{a} = \\frac{d\\vec{p}}{dt}$', desc: 'Liên hệ giữa hợp lực, khối lượng và gia tốc / biến thiên động lượng' },
+  { id: 'f3', ch: 1, title: 'Lực quán tính', formula: '$\\vec{F}_{qt} = -m\\vec{a}_0$', desc: 'Xuất hiện trong hệ quy chiếu chuyển động có gia tốc $\\vec{a}_0$' },
+  { id: 'f4', ch: 1, title: 'Định lý Mômen động lượng', formula: '$\\frac{d\\vec{L}}{dt} = \\vec{M}, \\; \\vec{L} = \\vec{r}\\times\\vec{p}, \\; \\vec{M} = \\vec{r}\\times\\vec{F}$', desc: 'Đạo hàm mômen động lượng bằng mômen ngoại lực' },
+  { id: 'f5', ch: 2, title: 'Định lý biến thiên động năng', formula: '$\\frac{1}{2}mv_2^2 - \\frac{1}{2}mv_1^2 = A_{\\text{ngoại lực}}$', desc: 'Độ biến thiên động năng bằng công của tất cả các ngoại lực' },
+  { id: 'f6', ch: 2, title: 'Va chạm đàn hồi xuyên tâm', formula: '$v_1\' = \\frac{(m_1-m_2)v_1 + 2m_2v_2}{m_1+m_2}$', desc: 'Bảo toàn đồng thời động lượng và động năng' },
+  { id: 'f7', ch: 2, title: 'Nhiệt lượng tỏa ra khi va chạm mềm', formula: '$Q = \\frac{1}{2}\\frac{m_1m_2}{m_1+m_2}(v_1-v_2)^2$', desc: 'Phần cơ năng bị giảm chuyển hóa thành nhiệt' },
+  { id: 'f8', ch: 3, title: 'Phương trình khí lý tưởng & Nội năng', formula: '$pV = nRT, \\quad U = \\frac{i}{2}nRT$', desc: '$R = 8{,}31\\text{ J/mol}\\cdot\\text{K}$; $i=3,5,6$' },
+  { id: 'f9', ch: 3, title: 'Nguyên lý I Nhiệt động lực học', formula: '$Q = \\Delta U + A, \\quad \\delta A = p\\,dV$', desc: 'Quy ước: $Q>0$ nhận nhiệt, $A>0$ khí sinh công' },
+  { id: 'f10', ch: 3, title: 'Quá trình đẳng nhiệt & đoạn nhiệt', formula: '$A_{T} = nRT\\ln\\frac{V_2}{V_1}; \\quad pV^\\gamma = \\text{const}$', desc: 'Với hệ số đoạn nhiệt $\\gamma = C_p/C_V = (i+2)/i$' },
+  { id: 'f11', ch: 4, title: 'Hiệu suất Chu trình Carnot', formula: '$\\eta_C = 1 - \\frac{T_2}{T_1} \\ge \\eta_{\\text{bất kỳ}}$', desc: '$T_1, T_2$ tính bằng độ Kelvin (K)' },
+  { id: 'f12', ch: 4, title: 'Độ biến thiên Entropy', formula: '$dS = \\frac{\\delta Q_{tn}}{T}, \\; \\Delta S = nC_V\\ln\\frac{T_2}{T_1} + nR\\ln\\frac{V_2}{V_1}$', desc: 'Hệ cô lập luôn có $\\Delta S \\ge 0$' },
+  { id: 'f13', ch: 5, title: 'Định luật Coulomb', formula: '$F = \\frac{|q_1q_2|}{4\\pi\\varepsilon_0\\varepsilon r^2} = k\\frac{|q_1q_2|}{\\varepsilon r^2}$', desc: 'Lực tương tác giữa hai điện tích điểm trong điện môi $\\varepsilon$' },
+  { id: 'f14', ch: 5, title: 'Định lý Ostrogradski – Gauss (O–G)', formula: '$\\oint_S \\vec{D}\\cdot d\\vec{S} = \\sum q_i, \\quad \\text{div}\\vec{D} = \\rho$', desc: 'Tính điện trường cho vật mang điện đối xứng cao' },
+  { id: 'f15', ch: 5, title: 'Liên hệ Cường độ điện trường & Điện thế', formula: '$\\vec{E} = -\\text{grad}\\,V, \\quad A_{MN} = q(V_M - V_N)$', desc: 'Vectơ $\\vec{E}$ vuông góc mặt đẳng thế và hướng theo chiều giảm $V$' },
+  { id: 'f16', ch: 6, title: 'Định luật Ohm dạng vi phân & toàn mạch', formula: '$\\vec{j} = \\sigma\\vec{E}; \\quad I = \\frac{\\mathcal{E}}{R+r}$', desc: 'Liên hệ mật độ dòng điện và cường độ điện trường' },
+  { id: 'f17', ch: 6, title: 'Hai định luật Kirchhoff', formula: '$\\sum I_k = 0 \\text{ (nút)}; \\quad \\sum I_k R_k = \\sum \\mathcal{E}_k \\text{ (vòng)}$', desc: 'Giải mạch điện phân nhánh phức tạp' },
+  { id: 'f18', ch: 6, title: 'Công suất cực đại & Hiệu suất nguồn', formula: '$P_{\\max} = \\frac{\\mathcal{E}^2}{4r} \\text{ khi } R = r; \\quad H = \\frac{R}{R+r}$', desc: 'Định luật Joule–Lenz: $Q = I^2Rt$' }
+];
+
+const CONSTANTS_SI = [
+  { name: 'Gia tốc trọng trường chuẩn', sym: '$g$', val: '$9{,}81\\text{ m/s}^2$' },
+  { name: 'Hằng số khí lý tưởng', sym: '$R$', val: '$8{,}31\\text{ J/(mol}\\cdot\\text{K)}$' },
+  { name: 'Hằng số Boltzmann', sym: '$k_B$', val: '$1{,}38\\times 10^{-23}\\text{ J/K}$' },
+  { name: 'Hằng số điện (chân không)', sym: '$\\varepsilon_0$', val: '$8{,}86\\times 10^{-12}\\text{ F/m}$' },
+  { name: 'Hằng số Coulomb', sym: '$k = \\frac{1}{4\\pi\\varepsilon_0}$', val: '$9\\times 10^9\\text{ N}\\cdot\\text{m}^2/\\text{C}^2$' },
+  { name: 'Điện tích nguyên tố', sym: '$e$', val: '$1{,}6\\times 10^{-19}\\text{ C}$' },
+  { name: 'Khối lượng electron', sym: '$m_e$', val: '$9{,}11\\times 10^{-31}\\text{ kg}$' }
+];
+
+// 30 University-level MCQs (5 per chapter)
+const QUIZ_BANK = [
+  // Chương 1
+  { id: 1, ch: 1, q: 'Trong hệ đơn vị quốc tế SI, thứ nguyên của mômen động lượng $L$ là:', opts: ['$[M][L]^2[T]^{-1}$', '$[M][L][T]^{-2}$', '$[M][L]^2[T]^{-2}$', '$[M][L][T]^{-1}$'], ans: 0, exp: '$L = r \\cdot p = r \\cdot m \\cdot v \\Rightarrow [L] = [L][M][L][T]^{-1} = [M][L]^2[T]^{-1}$.' },
+  { id: 2, ch: 1, q: 'Một chất điểm chuyển động tròn bán kính $R = 2\\text{ m}$ với phương trình $s = t^2$ (SI). Độ lớn gia tốc toàn phần tại $t = 1\\text{ s}$ là:', opts: ['$2\\text{ m/s}^2$', '$2\\sqrt{2}\\text{ m/s}^2$', '$4\\text{ m/s}^2$', '$\\sqrt{2}\\text{ m/s}^2$'], ans: 1, exp: '$v = ds/dt = 2t \\Rightarrow v(1)=2\\text{ m/s}$; $a_t = dv/dt = 2\\text{ m/s}^2$; $a_n = v^2/R = 4/2 = 2\\text{ m/s}^2 \\Rightarrow a = \\sqrt{2^2+2^2} = 2\\sqrt{2}\\text{ m/s}^2$.' },
+  { id: 3, ch: 1, q: 'Một thang máy đi lên nhanh dần đều với gia tốc $a_0$. Một người khối lượng $m$ đứng trong thang máy sẽ chịu lực quán tính có:', opts: ['Hướng lên, độ lớn $ma_0$', 'Hướng xuống, độ lớn $ma_0$', 'Hướng xuống, độ lớn $m(g-a_0)$', 'Bằng 0'], ans: 1, exp: 'Lực quán tính $\\vec{F}_{qt} = -m\\vec{a}_0$ luôn ngược chiều với gia tốc $\\vec{a}_0$ của hệ quy chiếu.' },
+  { id: 4, ch: 1, q: 'Điều kiện để mômen động lượng $\\vec{L}$ của một chất điểm đối với gốc tọa độ O được bảo toàn là:', opts: ['Hợp lực tác dụng bằng 0', 'Mômen của hợp lực đối với O bằng 0', 'Chất điểm chuyển động thẳng đều', 'Công của ngoại lực bằng 0'], ans: 1, exp: 'Theo định lý mômen động lượng $\\frac{d\\vec{L}}{dt} = \\vec{M}$, nên $\\vec{L} = \\text{const} \\Leftrightarrow \\vec{M} = \\vec{0}$.' },
+  { id: 5, ch: 1, q: 'Một vật $m = 2\\text{ kg}$ đang chuyển động với vận tốc $3\\text{ m/s}$ thì chịu lực không đổi $F = 4\\text{ N}$ cùng chiều trong $5\\text{ s}$. Động lượng của vật sau $5\\text{ s}$ là:', opts: ['$20\\text{ kg}\\cdot\\text{m/s}$', '$26\\text{ kg}\\cdot\\text{m/s}$', '$14\\text{ kg}\\cdot\\text{m/s}$', '$13\\text{ kg}\\cdot\\text{m/s}$'], ans: 1, exp: 'Theo định lý động lượng: $p_2 = p_1 + F\\Delta t = 2\\cdot 3 + 4\\cdot 5 = 26\\text{ kg}\\cdot\\text{m/s}$.' },
+
+  // Chương 2
+  { id: 6, ch: 2, q: 'Phát biểu nào sau đây là ĐÚNG về lực thế?', opts: ['Công của lực thế theo một đường cong kín luôn khác 0', 'Lực ma sát trượt là một lực thế', 'Công của lực thế không phụ thuộc vào hình dạng đường đi', 'Công của lực thế luôn bằng độ tăng thế năng'], ans: 2, exp: 'Lực thế có công chỉ phụ thuộc điểm đầu và điểm cuối ($A_{12} = W_{t1} - W_{t2}$), và bằng 0 trên đường cong kín.' },
+  { id: 7, ch: 2, q: 'Một ô tô $m = 1000\\text{ kg}$ tăng tốc từ $10\\text{ m/s}$ lên $20\\text{ m/s}$ trên đường ngang. Công của hợp lực tác dụng lên ô tô là:', opts: ['$50\\text{ kJ}$', '$150\\text{ kJ}$', '$200\\text{ kJ}$', '$100\\text{ kJ}$'], ans: 1, exp: 'Theo định lý động năng: $A = \\frac{1}{2}m(v_2^2 - v_1^2) = 500(400 - 100) = 150000\\text{ J} = 150\\text{ kJ}$.' },
+  { id: 8, ch: 2, q: 'Hai vật có khối lượng bằng nhau ($m_1 = m_2$) va chạm đàn hồi xuyên tâm. Nếu vật 2 ban đầu đứng yên thì sau va chạm:', opts: ['Hai vật dính vào nhau đi với vận tốc $v_1/2$', 'Vật 1 dừng lại, vật 2 chuyển động với vận tốc $v_1$', 'Cả hai vật bật ngược lại', 'Vật 1 tiếp tục đi với vận tốc $v_1$'], ans: 1, exp: 'Với $m_1=m_2, v_2=0$: $v_1\' = 0$ và $v_2\' = v_1$ (hai vật trao đổi vận tốc cho nhau).' },
+  { id: 9, ch: 2, q: 'Trong va chạm mềm (hoàn toàn không đàn hồi) của hệ cô lập, đại lượng nào được bảo toàn?', opts: ['Cả động lượng và động năng', 'Chỉ có động năng', 'Chỉ có động lượng', 'Cơ năng toàn phần'], ans: 2, exp: 'Va chạm mềm của hệ cô lập chỉ bảo toàn động lượng; một phần động năng chuyển hóa thành nhiệt năng.' },
+  { id: 10, ch: 2, q: 'Vật $m_1 = 1\\text{ kg}$ ($v_1 = 4\\text{ m/s}$) va chạm mềm với vật $m_2 = 1\\text{ kg}$ đang đứng yên. Nhiệt lượng tỏa ra sau va chạm là:', opts: ['$2\\text{ J}$', '$4\\text{ J}$', '$8\\text{ J}$', '$0\\text{ J}$'], ans: 1, exp: '$Q = \\frac{1}{2}\\frac{m_1m_2}{m_1+m_2}(v_1-v_2)^2 = \\frac{1}{2}\\cdot\\frac{1}{2}\\cdot 4^2 = 4\\text{ J}$.' },
+
+  // Chương 3
+  { id: 11, ch: 3, q: 'Hệ số đoạn nhiệt $\\gamma = C_p/C_V$ của khí lý tưởng lưỡng nguyên tử (như $N_2, O_2$) bằng:', opts: ['$1{,}67$', '$1{,}40$', '$1{,}33$', '$1{,}25$'], ans: 1, exp: 'Khí lưỡng nguyên tử có $i = 5 \\Rightarrow \\gamma = \\frac{i+2}{i} = \\frac{7}{5} = 1{,}4$.' },
+  { id: 12, ch: 3, q: 'Trong quá trình đẳng nhiệt của khí lý tưởng, phát biểu nào sau đây đúng?', opts: ['$\\Delta U = 0$ và $Q = A$', '$A = 0$ và $Q = \\Delta U$', '$Q = 0$ và $A = -\\Delta U$', '$p/T = \\text{const}$'], ans: 0, exp: 'Nội năng khí lý tưởng chỉ phụ thuộc nhiệt độ $T$. Khi $T = \\text{const}$ thì $\\Delta U = 0 \\Rightarrow Q = A$.' },
+  { id: 13, ch: 3, q: 'Khi khí lý tưởng dãn nở đoạn nhiệt ($Q = 0, dV > 0$), nhiệt độ của khối khí sẽ:', opts: ['Tăng lên', 'Giảm xuống', 'Không đổi', 'Tăng rồi giảm'], ans: 1, exp: 'Vì $Q = 0 \\Rightarrow \\Delta U = -A$. Khi khí dãn nở $A > 0 \\Rightarrow \\Delta U < 0 \\Rightarrow T$ giảm.' },
+  { id: 14, ch: 3, q: 'Một mol khí lý tưởng đơn nguyên tử ($i=3$) tăng nhiệt độ thêm $\\Delta T = 100\\text{ K}$ trong quá trình đẳng áp. Tỷ số giữa công $A$ khí sinh ra và nhiệt lượng $Q$ nó nhận được là:', opts: ['$2/5$', '$2/7$', '$3/5$', '$5/7$'], ans: 0, exp: 'Trong quá trình đẳng áp: $A = nR\\Delta T$, $Q = nC_p\\Delta T = \\frac{i+2}{2}nR\\Delta T \\Rightarrow A/Q = \\frac{2}{i+2} = \\frac{2}{5}$.' },
+  { id: 15, ch: 3, q: 'Phương trình nào dưới đây biểu diễn quá trình đoạn nhiệt thuận nghịch của khí lý tưởng?', opts: ['$pV = \\text{const}$', '$pV^\\gamma = \\text{const}$', '$TV^\\gamma = \\text{const}$', '$pT^\\gamma = \\text{const}$'], ans: 1, exp: 'Phương trình Poisson cho quá trình đoạn nhiệt: $pV^\\gamma = \\text{const}$ (hoặc $TV^{\\gamma-1} = \\text{const}$).' },
+
+  // Chương 4
+  { id: 16, ch: 4, q: 'Hiệu suất cực đại của một động cơ nhiệt hoạt động giữa hai nguồn nhiệt $t_1 = 327^\\circ\\text{C}$ và $t_2 = 27^\\circ\\text{C}$ là:', opts: ['$91{,}7\\%$', '$50\\%$', '$40\\%$', '$60\\%$'], ans: 1, exp: '$T_1 = 600\\text{ K}, T_2 = 300\\text{ K} \\Rightarrow \\eta_{\\max} = 1 - 300/600 = 0{,}5 = 50\\%$.' },
+  { id: 17, ch: 4, q: 'Chu trình Carnot thuận nghịch gồm các quá trình nào sau đây?', opts: ['2 đẳng áp và 2 đẳng tích', '2 đẳng nhiệt và 2 đẳng áp', '2 đẳng nhiệt và 2 đoạn nhiệt', '2 đoạn nhiệt và 2 đẳng tích'], ans: 2, exp: 'Chu trình Carnot gồm 2 quá trình đẳng nhiệt xen kẽ với 2 quá trình đoạn nhiệt.' },
+  { id: 18, ch: 4, q: 'Theo Nguyên lý II Nhiệt động lực học, đối với một hệ cô lập:', opts: ['Entropy luôn giảm', 'Entropy không đổi hoặc tăng ($\\Delta S \\ge 0$)', 'Nội năng luôn tăng', 'Nhiệt độ luôn không đổi'], ans: 1, exp: 'Nguyên lý tăng Entropy: trong hệ cô lập, $\\Delta S = 0$ với quá trình thuận nghịch và $\\Delta S > 0$ với quá trình không thuận nghịch.' },
+  { id: 19, ch: 4, q: 'Trong một chu trình kín thuận nghịch bất kỳ, tích phân Clausius $\\oint \\frac{\\delta Q}{T}$ có giá trị bằng:', opts: ['Lớn hơn 0', 'Nhỏ hơn 0', 'Bằng 0', 'Bằng công $A$'], ans: 2, exp: 'Với chu trình thuận nghịch, $\\oint \\frac{\\delta Q}{T} = \\oint dS = 0$ vì $S$ là hàm trạng thái.' },
+  { id: 20, ch: 4, q: 'Một động cơ Carnot có hiệu suất $25\\%$. Nếu tăng nhiệt độ nguồn nóng lên gấp đôi và giữ nguyên nguồn lạnh thì hiệu suất mới là:', opts: ['$50\\%$', '$62{,}5\\%$', '$75\\%$', '$37{,}5\\%$'], ans: 1, exp: '$1 - T_2/T_1 = 0{,}25 \\Rightarrow T_2/T_1 = 0{,}75$. Khi $T_1\' = 2T_1$: $\\eta\' = 1 - \\frac{T_2}{2T_1} = 1 - 0{,}375 = 62{,}5\\%$.' },
+
+  // Chương 5
+  { id: 21, ch: 5, q: 'Hai điện tích điểm đặt trong chân không cách nhau $r$ đẩy nhau lực $F$. Nếu nhúng chúng vào điện môi $\\varepsilon = 4$ và giữ nguyên khoảng cách $r$ thì lực tương tác mới là:', opts: ['$4F$', '$F/4$', '$F/2$', '$F/16$'], ans: 1, exp: 'Theo định luật Coulomb $F\' = F/\\varepsilon = F/4$.' },
+  { id: 22, ch: 5, q: 'Theo Định lý Ostrogradski – Gauss, cường độ điện trường bên trong một mặt cầu kim loại tích điện đều (cân bằng tĩnh điện) có giá trị:', opts: ['Tỷ lệ thuận với bán kính $r$', 'Bằng 0', 'Tỷ lệ nghịch với $r^2$', 'Hằng số khác 0'], ans: 1, exp: 'Điện tích phân bố hoàn toàn trên bề mặt cầu nên tổng điện tích bên trong mặt Gauss $r < R$ bằng 0 $\\Rightarrow E = 0$.' },
+  { id: 23, ch: 5, q: 'Cường độ điện trường gây ra bởi một mặt phẳng rộng vô hạn tích điện đều với mật độ điện mặt $\\sigma$ trong không khí là:', opts: ['$E = \\frac{|\\sigma|}{\\varepsilon_0}$', '$E = \\frac{|\\sigma|}{2\\varepsilon_0}$', '$E = \\frac{|\\sigma|}{4\\pi\\varepsilon_0 r}$', '$E = \\frac{|\\sigma|}{2\\pi\\varepsilon_0 r}$'], ans: 1, exp: 'Áp dụng định lý O–G cho hình trụ xuyên qua mặt phẳng vô hạn cho kết quả $E = \\frac{|\\sigma|}{2\\varepsilon_0}$.' },
+  { id: 24, ch: 5, q: 'Cho điện thế trong một vùng không gian có dạng $V(x,y) = 3x^2 - 2y$ (V). Thành phần cường độ điện trường $E_x$ tại điểm $(1, 2)$ là:', opts: ['$6\\text{ V/m}$', '$-6\\text{ V/m}$', '$2\\text{ V/m}$', '$-3\\text{ V/m}$'], ans: 1, exp: 'Ta có $E_x = -\\frac{\\partial V}{\\partial x} = -6x$. Tại $x = 1 \\Rightarrow E_x = -6\\text{ V/m}$.' },
+  { id: 25, ch: 5, q: 'Công của lực tĩnh điện khi dịch chuyển điện tích $q = 2\\,\\mu\\text{C}$ từ điểm M ($V_M = 50\\text{ V}$) đến điểm N ($V_N = 10\\text{ V}$) là:', opts: ['$80\\,\\mu\\text{J}$', '$-80\\,\\mu\\text{J}$', '$120\\,\\mu\\text{J}$', '$40\\,\\mu\\text{J}$'], ans: 0, exp: '$A_{MN} = q(V_M - V_N) = 2\\times 10^{-6} \\times (50 - 10) = 80\\,\\mu\\text{J}$.' },
+
+  // Chương 6
+  { id: 26, ch: 6, q: 'Dạng vi phân của định luật Ohm đối với đoạn mạch thuần trở là:', opts: ['$\\vec{j} = \\rho\\vec{E}$', '$\\vec{j} = \\sigma\\vec{E}$', '$\\vec{E} = \\sigma\\vec{j}$', '$I = U/R$'], ans: 1, exp: 'Mật độ dòng điện tỷ lệ thuận với cường độ điện trường: $\\vec{j} = \\sigma\\vec{E}$ (với $\\sigma = 1/\\rho$ là độ dẫn điện).' },
+  { id: 27, ch: 6, q: 'Định luật Kirchhoff thứ nhất (định luật nút) là hệ quả trực tiếp của định luật bảo toàn nào?', opts: ['Bảo toàn năng lượng', 'Bảo toàn động lượng', 'Bảo toàn điện tích', 'Bảo toàn từ thông'], ans: 2, exp: 'Tại một nút không có sự tích tụ điện tích nên tổng dòng điện đến bằng tổng dòng điện rời nút ($\\sum I_k = 0$).' },
+  { id: 28, ch: 6, q: 'Một nguồn điện ($\\mathcal{E} = 6\\text{ V}, r = 1\\,\\Omega$) mắc với điện trở ngoài $R$. Công suất tiêu thụ trên $R$ đạt cực đại bằng:', opts: ['$6\\text{ W}$', '$9\\text{ W}$', '$12\\text{ W}$', '$18\\text{ W}$'], ans: 1, exp: 'Khi $R = r = 1\\,\\Omega$, $P_{\\max} = \\frac{\\mathcal{E}^2}{4r} = \\frac{36}{4} = 9\\text{ W}$.' },
+  { id: 29, ch: 6, q: 'Khi công suất tiêu thụ ở mạch ngoài đạt giá trị cực đại ($R = r$), hiệu suất của nguồn điện bằng:', opts: ['$100\\%$', '$75\\%$', '$50\\%$', '$25\\%$'], ans: 2, exp: '$H = \\frac{R}{R+r} = \\frac{r}{2r} = 50\\%$.' },
+  { id: 30, ch: 6, q: 'Một dây dẫn điện trở $R = 10\\,\\Omega$ có dòng điện không đổi $I = 2\\text{ A}$ chạy qua trong $1\\text{ phút}$. Nhiệt lượng tỏa ra trên dây theo định luật Joule–Lenz là:', opts: ['$40\\text{ J}$', '$1200\\text{ J}$', '$2400\\text{ J}$', '$600\\text{ J}$'], ans: 2, exp: '$Q = I^2 R t = 2^2 \\times 10 \\times 60 = 2400\\text{ J}$.' }
+];
+
+const ESSAY_PROBLEMS = [
+  {
+    ch: 1, title: 'Bài 1 (Cơ học chất điểm): Hệ vật nối dây qua ròng rọc trên mặt phẳng nghiêng',
+    statement: 'Vật $m_1 = 4\\text{ kg}$ đặt trên mặt phẳng nghiêng góc $\\alpha = 30^\\circ$ (hệ số ma sát trượt $\\mu = 0{,}2$) nối qua ròng rọc nhẹ không ma sát với vật $m_2 = 3\\text{ kg}$ treo thẳng đứng. Lấy $g = 10\\text{ m/s}^2$. Tính gia tốc của hệ và sức căng dây $T$.',
+    steps: `
+      <p><strong>1. Phân tích lực & chiều chuyển động:</strong></p>
+      <p>So sánh $P_2 = m_2g = 30\\text{ N}$ và thành phần $P_{1x} = m_1g\\sin 30^\\circ = 20\\text{ N}$. Do $P_2 > P_{1x}$ nên $m_2$ đi xuống, $m_1$ trượt lên.</p>
+      <p><strong>2. Phương trình định luật II Newton:</strong></p>
+      <p>Với $m_1$ (trục $Ox$ hướng lên theo mặt nghiêng): $T - m_1g\\sin\\alpha - \\mu m_1g\\cos\\alpha = m_1a$.</p>
+      <p>Với $m_2$ (trục hướng xuống): $m_2g - T = m_2a$.</p>
+      <p><strong>3. Cộng hai phương trình để tìm $a$ và $T$:</strong></p>
+      $$a = \\frac{m_2g - m_1g(\\sin\\alpha + \\mu\\cos\\alpha)}{m_1 + m_2} = \\frac{30 - 40(0{,}5 + 0{,}2\\cdot 0{,}866)}{7} \\approx 0{,}44\\text{ m/s}^2$$
+      $$T = m_2(g - a) = 3(10 - 0{,}44) \\approx 28{,}68\\text{ N}$$
+    `
+  },
+  {
+    ch: 2, title: 'Bài 2 (Cơ năng & Va chạm): Con lắc thử đạn (Va chạm mềm + Bảo toàn cơ năng)',
+    statement: 'Một viên đạn khối lượng $m = 10\\text{ g}$ bay ngang với vận tốc $v_0 = 500\\text{ m/s}$ cắm vào bao cát $M = 2{,}49\\text{ kg}$ đang treo đứng yên trên dây dài $l = 1\\text{ m}$. Lấy $g = 10\\text{ m/s}^2$. Tính vận tốc hệ ngay sau va chạm, độ cao cực đại $h$ bao cát lên được và phần nhiệt lượng tỏa ra.',
+    steps: `
+      <p><strong>1. Giai đoạn va chạm mềm (bảo toàn động lượng ngang):</strong></p>
+      $$v = \\frac{mv_0}{m + M} = \\frac{0{,}01 \\times 500}{0{,}01 + 2{,}49} = 2\\text{ m/s}$$
+      <p><strong>2. Giai đoạn lên cao (bảo toàn cơ năng):</strong></p>
+      $$\\frac{1}{2}(m+M)v^2 = (m+M)gh \\Rightarrow h = \\frac{v^2}{2g} = \\frac{2^2}{2\\cdot 10} = 0{,}2\\text{ m}$$
+      <p><strong>3. Nhiệt lượng tỏa ra trong va chạm:</strong></p>
+      $$Q = \\frac{1}{2}mv_0^2 - \\frac{1}{2}(m+M)v^2 = 1250 - 5 = 1245\\text{ J}$$
+    `
+  },
+  {
+    ch: 3, title: 'Bài 3 (Nguyên lý I NĐLH): Chu trình 3 quá trình của khí lý tưởng',
+    statement: 'Cho $1\\text{ mol}$ khí lý tưởng đơn nguyên tử ($i=3$) thực hiện chu trình $1\\to 2\\to 3\\to 1$: (1→2) đẳng áp tăng thể tích từ $V_1$ lên $2V_1$; (2→3) đẳng tích giảm áp suất từ $p_1$ xuống $p_1/2$; (3→1) đẳng nhiệt về trạng thái 1. Biết $T_1 = 300\\text{ K}$. Tính công toàn chu trình $A$.',
+    steps: `
+      <p><strong>1. Xác định nhiệt độ các trạng thái:</strong></p>
+      <p>Quá trình 1→2 đẳng áp ($V_2 = 2V_1$): $T_2 = 2T_1 = 600\\text{ K}$.</p>
+      <p>Quá trình 3→1 đẳng nhiệt: $T_3 = T_1 = 300\\text{ K}$.</p>
+      <p><strong>2. Tính công từng quá trình:</strong></p>
+      $$A_{12} = nR(T_2 - T_1) = 1\\cdot 8{,}31\\cdot 300 = 2493\\text{ J}$$
+      $$A_{23} = 0\\text{ J (đẳng tích)}$$
+      $$A_{31} = nRT_1\\ln\\frac{V_1}{2V_1} = -8{,}31\\cdot 300\\ln 2 \\approx -1728\\text{ J}$$
+      <p><strong>3. Công toàn chu trình:</strong> $A = A_{12} + A_{23} + A_{31} = 2493 - 1728 = 765\\text{ J}$.</p>
+    `
+  },
+  {
+    ch: 4, title: 'Bài 4 (Nguyên lý II NĐLH): Động cơ Carnot & Biến thiên Entropy',
+    statement: 'Một động cơ Carnot dùng $2\\text{ mol}$ khí lý tưởng hoạt động giữa $T_1 = 600\\text{ K}$ và $T_2 = 300\\text{ K}$. Trong quá trình dãn nở đẳng nhiệt ở $T_1$, thể tích khí tăng gấp $e$ lần ($V_2/V_1 = e$). Tính công động cơ sinh ra trong 1 chu trình và độ biến thiên Entropy trong quá trình dãn nở đẳng nhiệt đó.',
+    steps: `
+      <p><strong>1. Nhiệt lượng nhận ở nguồn nóng (dãn nở đẳng nhiệt):</strong></p>
+      $$Q_1 = A_{12} = nRT_1\\ln\\frac{V_2}{V_1} = 2 \\times 8{,}31 \\times 600 \\times \\ln(e) = 9972\\text{ J}$$
+      <p><strong>2. Hiệu suất Carnot và công sinh ra:</strong></p>
+      $$\\eta = 1 - \\frac{T_2}{T_1} = 1 - \\frac{300}{600} = 0{,}5 \\Rightarrow A = \\eta Q_1 = 4986\\text{ J}$$
+      <p><strong>3. Độ biến thiên Entropy khi dãn nở đẳng nhiệt:</strong></p>
+      $$\\Delta S_{12} = \\frac{Q_1}{T_1} = nR\\ln(e) = 2 \\times 8{,}31 = 16{,}62\\text{ J/K}$$
+    `
+  },
+  {
+    ch: 5, title: 'Bài 5 (Trường tĩnh điện): Áp dụng Định lý O–G cho quả cầu đặc tích điện đều',
+    statement: 'Một quả cầu điện môi đặc bán kính $R$, tích điện đều theo thể tích với mật độ $\\rho > 0$ đặt trong không khí ($\\varepsilon = 1$). Hãy thiết lập biểu thức cường độ điện trường $E(r)$ ở bên trong ($r < R$) và bên ngoài ($r \\ge R$) quả cầu.',
+    steps: `
+      <p><strong>1. Chọn mặt Gauss:</strong> Là mặt cầu đồng tâm bán kính $r$. Do tính đối xứng cầu, $\\vec{E}$ hướng xuyên tâm và có độ lớn không đổi trên mặt cầu.</p>
+      <p><strong>2. Trường hợp $r < R$ (bên trong quả cầu):</strong></p>
+      <p>Điện tích chứa trong mặt cầu bán kính $r$: $q_{in} = \\rho \\cdot \\frac{4}{3}\\pi r^3$.</p>
+      $$\\oint \\varepsilon_0\\vec{E}\\cdot d\\vec{S} = q_{in} \\Rightarrow \\varepsilon_0 E (4\\pi r^2) = \\frac{4}{3}\\pi r^3 \\rho \\Rightarrow E = \\frac{\\rho r}{3\\varepsilon_0}$$
+      <p><strong>3. Trường hợp $r \\ge R$ (bên ngoài quả cầu):</strong></p>
+      <p>Tổng điện tích $Q = \\rho \\cdot \\frac{4}{3}\\pi R^3$.</p>
+      $$\\varepsilon_0 E (4\\pi r^2) = Q \\Rightarrow E = \\frac{Q}{4\\pi\\varepsilon_0 r^2} = \\frac{\\rho R^3}{3\\varepsilon_0 r^2}$$
+    `
+  },
+  {
+    ch: 6, title: 'Bài 6 (Dòng điện không đổi): Giải mạch phân nhánh bằng Định luật Kirchhoff',
+    statement: 'Cho mạch điện gồm 2 nhánh nguồn mắc song song vào điện trở ngoài $R_3 = 4\\,\\Omega$: nhánh 1 có $\\mathcal{E}_1 = 12\\text{ V}, r_1 = 2\\,\\Omega$; nhánh 2 có $\\mathcal{E}_2 = 6\\text{ V}, r_2 = 2\\,\\Omega$ (hai cực dương nối chung tại nút A). Tìm cường độ dòng điện qua từng nhánh.',
+    steps: `
+      <p><strong>1. Giả sử chiều dòng điện:</strong> $I_1$ đi ra từ $\\mathcal{E}_1$ tới nút A, $I_2$ đi ra từ $\\mathcal{E}_2$ tới nút A, $I_3$ đi từ nút A qua $R_3$ xuống nút B.</p>
+      <p><strong>2. Phương trình Kirchhoff 1 tại nút A:</strong> $I_1 + I_2 = I_3$ (1).</p>
+      <p><strong>3. Phương trình Kirchhoff 2 cho 2 vòng kín:</strong></p>
+      <p>Vòng 1 (qua $\\mathcal{E}_1$ và $R_3$): $2I_1 + 4I_3 = 12 \\Rightarrow I_1 + 2I_3 = 6$ (2).</p>
+      <p>Vòng 2 (qua $\\mathcal{E}_2$ và $R_3$): $2I_2 + 4I_3 = 6 \\Rightarrow I_2 + 2I_3 = 3$ (3).</p>
+      <p><strong>4. Giải hệ phương trình:</strong> Cộng (2) và (3) kết hợp (1): $I_3 + 4I_3 = 9 \\Rightarrow I_3 = 1{,}8\\text{ A}$.</p>
+      <p>Thay vào (2) và (3): $I_1 = 6 - 3{,}6 = 2{,}4\\text{ A}$; $I_2 = 3 - 3{,}6 = -0{,}6\\text{ A}$ (dấu âm nghĩa là $I_2$ chạy ngược vào cực dương của $\\mathcal{E}_2$, tức nguồn 2 đang được nạp).</p>
+    `
+  }
+];
+
+// ============================================================================
+// 3. NAVIGATION & THEME MANAGEMENT
+// ============================================================================
+const TAB_TITLES = {
+  dashboard: 'Tổng quan & Lộ trình 16 buổi học',
+  lectures: 'Bài giảng 6 Chương chi tiết',
+  labs: 'Phòng thí nghiệm mô phỏng tương tác',
+  formulas: 'Sổ tay công thức & Flashcard 3D',
+  practice: 'Luyện tập Trắc nghiệm & Tự luận',
+  grades: 'Công cụ tính điểm & Mục tiêu CLO'
+};
+
+function applyTheme() {
+  if (state.darkMode) document.documentElement.classList.add('dark');
+  else document.documentElement.classList.remove('dark');
+}
+
+function toggleDarkMode() {
+  state.darkMode = !state.darkMode;
+  applyTheme();
+  saveState();
+  // Redraw active canvas if in labs
+  if (state.activeTab === 'labs') setTimeout(initActiveLab, 50);
+}
+
+function toggleSidebar(open) {
+  const sb = document.getElementById('sidebar');
+  const bd = document.getElementById('sidebar-backdrop');
+  if (open) {
+    sb.classList.remove('-translate-x-full');
+    bd.classList.remove('hidden');
+  } else {
+    sb.classList.add('-translate-x-full');
+    bd.classList.add('hidden');
+  }
+}
+
+function updateSidebarProgress() {
+  const pct = Math.round((state.completedSessions.length / 16) * 100);
+  document.getElementById('sidebar-progress-text').textContent = pct + '%';
+  document.getElementById('sidebar-progress-bar').style.width = pct + '%';
+}
+
+function switchTab(tab) {
+  stopLabAnimations();
+  stopQuizTimer();
+  state.activeTab = tab;
+  saveState();
+
+  document.getElementById('header-title').textContent = TAB_TITLES[tab] || 'Vật lý 1';
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    const active = btn.dataset.tab === tab;
+    btn.className = `nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
+      active
+        ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
+        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+    }`;
+  });
+
+  toggleSidebar(false);
+  renderCurrentTab();
+}
+
+function renderCurrentTab() {
+  const container = document.getElementById('app-content');
+  if (state.activeTab === 'dashboard') renderDashboard(container);
+  else if (state.activeTab === 'lectures') renderLectures(container);
+  else if (state.activeTab === 'labs') renderLabs(container);
+  else if (state.activeTab === 'formulas') renderFormulas(container);
+  else if (state.activeTab === 'practice') renderPractice(container);
+  else if (state.activeTab === 'grades') renderGrades(container);
+
+  lucide.createIcons();
+  renderMath(container);
+}
+
+// ============================================================================
+// 4. TAB 1: DASHBOARD & 16-SESSION ROADMAP
+// ============================================================================
+function toggleSessionDone(id) {
+  const idx = state.completedSessions.indexOf(id);
+  if (idx >= 0) state.completedSessions.splice(idx, 1);
+  else state.completedSessions.push(id);
+  saveState();
+  updateSidebarProgress();
+  renderDashboard(document.getElementById('app-content'));
+  lucide.createIcons();
+  showToast(idx >= 0 ? `Đã bỏ đánh dấu Buổi ${id}` : `Hoàn thành Buổi ${id}!`);
+}
+
+function jumpToChapter(chId) {
+  state.activeChapter = chId;
+  switchTab('lectures');
+}
+
+function renderDashboard(el) {
+  const totalDone = state.completedSessions.length;
+  const totalPct = Math.round((totalDone / 16) * 100);
+  const mechDone = SESSIONS.filter(s => s.pillar === 'mech' && state.completedSessions.includes(s.id)).length;
+  const thermoDone = SESSIONS.filter(s => s.pillar === 'thermo' && state.completedSessions.includes(s.id)).length;
+  const elecDone = SESSIONS.filter(s => s.pillar === 'elec' && state.completedSessions.includes(s.id)).length;
+
+  el.innerHTML = `
+    <!-- Course Info Banner -->
+    <div class="rounded-2xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white p-6 shadow-lg shadow-blue-500/15">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-lg bg-white/15 text-xs font-semibold tracking-wide mb-2">TRƯỜNG ĐẠI HỌC QUY NHƠN • KHOA KHOA HỌC TỰ NHIÊN</span>
+          <h3 class="text-2xl font-extrabold tracking-tight">Vật lý 1 (General Physics 1)</h3>
+          <p class="text-blue-100 text-sm mt-1">Mã HP: <strong>1020162</strong> • 02 Tín chỉ (28 tiết Lý thuyết + 04 tiết Thảo luận) • Học kỳ 1 năm thứ 1</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3.5 border border-white/15 text-xs space-y-1 min-w-[230px]">
+          <div class="font-semibold text-blue-100">Tài liệu chính:</div>
+          <div>• Vật lý đại cương Tập I & II – <em>Lương Duyên Bình</em></div>
+          <div>• Đánh giá: Quá trình <strong>40%</strong> – Cuối kỳ <strong>60%</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress Cards -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">TỔNG TIẾN ĐỘ</span>
+          <span class="text-lg font-extrabold text-blue-600 dark:text-blue-400">${totalPct}%</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-2">
+          <div class="h-full bg-blue-600 rounded-full transition-all" style="width:${totalPct}%"></div>
+        </div>
+        <p class="text-xs text-slate-500">${totalDone}/16 buổi đã hoàn thành</p>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">CƠ HỌC (37.5%)</span>
+          <span class="text-sm font-bold text-indigo-600 dark:text-indigo-400">${mechDone}/6 buổi</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-2">
+          <div class="h-full bg-indigo-500 rounded-full transition-all" style="width:${(mechDone/6)*100}%"></div>
+        </div>
+        <p class="text-xs text-slate-500">Chương 1 & Chương 2</p>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">NHIỆT HỌC (25%)</span>
+          <span class="text-sm font-bold text-orange-600 dark:text-orange-400">${thermoDone}/4 buổi</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-2">
+          <div class="h-full bg-orange-500 rounded-full transition-all" style="width:${(thermoDone/4)*100}%"></div>
+        </div>
+        <p class="text-xs text-slate-500">Chương 3 & Chương 4</p>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">ĐIỆN HỌC (37.5%)</span>
+          <span class="text-sm font-bold text-emerald-600 dark:text-emerald-400">${elecDone}/6 buổi</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-2">
+          <div class="h-full bg-emerald-500 rounded-full transition-all" style="width:${(elecDone/6)*100}%"></div>
+        </div>
+        <p class="text-xs text-slate-500">Chương 5 & Chương 6</p>
+      </div>
+    </div>
+
+    <!-- 16-Session Timeline -->
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+      <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h4 class="font-bold text-base text-slate-900 dark:text-white">Lộ trình chi tiết 16 buổi học (32 tiết)</h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Đánh dấu các buổi đã học để theo dõi tiến độ tự động lưu trên trình duyệt.</p>
+        </div>
+        <div class="flex gap-2 text-xs">
+          <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 font-medium">★ Cột mốc kiểm tra / Thảo luận</span>
+        </div>
+      </div>
+
+      <div class="divide-y divide-slate-100 dark:divide-slate-800">
+        ${SESSIONS.map(s => {
+          const done = state.completedSessions.includes(s.id);
+          const pillarColor = s.pillar === 'mech' ? 'indigo' : s.pillar === 'thermo' ? 'orange' : 'emerald';
+          return `
+            <div class="p-4 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${done ? 'bg-blue-50/40 dark:bg-blue-950/20' : ''}">
+              <div class="flex items-start gap-3.5">
+                <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleSessionDone(${s.id})"
+                  class="mt-1 w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer shrink-0" />
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-${pillarColor}-100 text-${pillarColor}-700 dark:bg-${pillarColor}-900/40 dark:text-${pillarColor}-300">Buổi ${s.id} (Tiết ${s.periods})</span>
+                    <span class="font-semibold text-sm ${done ? 'line-through text-slate-400' : 'text-slate-900 dark:text-white'}">${s.title}</span>
+                    ${s.milestone ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">★ ${s.milestone}</span>` : ''}
+                  </div>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${s.desc}</p>
+                </div>
+              </div>
+              <button onclick="jumpToChapter(${s.ch})" class="self-end sm:self-center shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-blue-600 hover:text-white transition-colors">
+                <span>Học C${s.ch}</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================================
+// 5. TAB 2: 6 CHAPTERS LECTURES
+// ============================================================================
+function selectChapter(id) {
+  state.activeChapter = id;
+  saveState();
+  renderLectures(document.getElementById('app-content'));
+  lucide.createIcons();
+  renderMath(document.getElementById('app-content'));
+}
+
+function toggleExampleSol() {
+  const box = document.getElementById('example-solution');
+  const btn = document.getElementById('example-toggle-btn');
+  const hidden = box.classList.toggle('hidden');
+  btn.textContent = hidden ? 'Xem lời giải từng bước' : 'Ẩn lời giải';
+  if (!hidden) renderMath(box);
+}
+
+function renderLectures(el) {
+  const ch = CHAPTERS.find(c => c.id === state.activeChapter) || CHAPTERS[0];
+  el.innerHTML = `
+    <!-- Chapter Selector -->
+    <div class="flex gap-2 overflow-x-auto pb-2">
+      ${CHAPTERS.map(c => `
+        <button onclick="selectChapter(${c.id})" class="shrink-0 px-4 py-2 rounded-xl text-sm font-semibold border transition-all ${
+          c.id === ch.id
+            ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+            : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-blue-400'
+        }">Chương ${c.id}</button>
+      `).join('')}
+    </div>
+
+    <!-- Chapter Header -->
+    <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 mb-2">
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">${ch.pillar}</span>
+        <span class="text-xs text-slate-500 dark:text-slate-400">${ch.sessions}</span>
+      </div>
+      <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">${ch.name}</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">${ch.summary}</p>
+    </div>
+
+    <!-- Sections -->
+    <div class="space-y-4">
+      ${ch.sections.map(sec => `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h4 class="font-bold text-base text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+            <span class="w-1.5 h-5 rounded-full bg-blue-600 inline-block"></span>
+            ${sec.title}
+          </h4>
+          <div class="text-slate-700 dark:text-slate-200 leading-relaxed">${sec.content}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <!-- Common Pitfalls -->
+    <div class="rounded-2xl p-5 bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900">
+      <h4 class="font-bold text-sm text-rose-800 dark:text-rose-300 flex items-center gap-2 mb-2.5">
+        <i data-lucide="alert-triangle" class="w-4 h-4"></i> Lưu ý sai lầm thường gặp (Chương ${ch.id})
+      </h4>
+      <ul class="list-disc pl-5 space-y-1.5 text-sm text-rose-900 dark:text-rose-200">
+        ${ch.pitfalls.map(p => `<li>${p}</li>`).join('')}
+      </ul>
+    </div>
+
+    <!-- Worked Example -->
+    <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h4 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+          <i data-lucide="pen-tool" class="w-4 h-4 text-blue-600"></i> Ví dụ tự luận mẫu
+        </h4>
+        <button id="example-toggle-btn" onclick="toggleExampleSol()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700 transition-colors">
+          Xem lời giải từng bước
+        </button>
+      </div>
+      <p class="text-sm text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200 dark:border-slate-700">${ch.example.problem}</p>
+      <div id="example-solution" class="hidden mt-4 p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900 text-sm space-y-2">
+        ${ch.example.solution}
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================================
+// 6. TAB 3: INTERACTIVE CANVAS LABS (3 SIMULATIONS)
+// ============================================================================
+let labAnimId = null;
+
+function stopLabAnimations() {
+  if (labAnimId) {
+    cancelAnimationFrame(labAnimId);
+    labAnimId = null;
+  }
+}
+
+function selectLab(num) {
+  stopLabAnimations();
+  state.activeLab = num;
+  saveState();
+  renderLabs(document.getElementById('app-content'));
+  lucide.createIcons();
+  renderMath(document.getElementById('app-content'));
+  initActiveLab();
+}
+
+function renderLabs(el) {
+  el.innerHTML = `
+    <div class="flex flex-wrap gap-2">
+      <button onclick="selectLab(1)" class="px-4 py-2 rounded-xl text-sm font-semibold border transition-all ${state.activeLab===1 ? 'bg-blue-600 text-white border-blue-600' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'}">1. Va chạm 1D (Cơ học)</button>
+      <button onclick="selectLab(2)" class="px-4 py-2 rounded-xl text-sm font-semibold border transition-all ${state.activeLab===2 ? 'bg-blue-600 text-white border-blue-600' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'}">2. Đồ thị p–V & Carnot (Nhiệt học)</button>
+      <button onclick="selectLab(3)" class="px-4 py-2 rounded-xl text-sm font-semibold border transition-all ${state.activeLab===3 ? 'bg-blue-600 text-white border-blue-600' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'}">3. Tĩnh điện & Mạch nguồn (Điện học)</button>
+    </div>
+    <div id="lab-workspace" class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm"></div>
+  `;
+  initActiveLab();
+}
+
+function initActiveLab() {
+  stopLabAnimations();
+  if (state.activeLab === 1) initLab1Collision();
+  else if (state.activeLab === 2) initLab2Thermo();
+  else if (state.activeLab === 3) initLab3ElectroCircuit();
+}
+
+// --- LAB 1: 1D COLLISION ---
+let colState = { running: false, collided: false, mode: 'elastic', m1: 2, m2: 4, v1: 5, v2: -2, x1: 120, x2: 460, curV1: 5, curV2: -2 };
+
+function initLab1Collision() {
+  const ws = document.getElementById('lab-workspace');
+  if (!ws) return;
+  ws.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div>
+        <h3 class="font-bold text-base">Mô phỏng Va chạm 1D (Chương 2)</h3>
+        <p class="text-xs text-slate-500">Khảo sát định luật bảo toàn động lượng và sự biến thiên động năng.</p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="setColMode('elastic')" id="btn-col-elastic" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${colState.mode==='elastic'?'bg-blue-600 text-white':'bg-slate-100 dark:bg-slate-800'}">Va chạm đàn hồi</button>
+        <button onclick="setColMode('inelastic')" id="btn-col-inelastic" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${colState.mode==='inelastic'?'bg-blue-600 text-white':'bg-slate-100 dark:bg-slate-800'}">Va chạm mềm</button>
+      </div>
+    </div>
+
+    <div class="w-full h-56 sm:h-64 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 mb-4">
+      <canvas id="canvas-lab1" class="w-full h-full block"></canvas>
+    </div>
+
+    <div class="flex flex-wrap gap-2 mb-5">
+      <button onclick="toggleColRun()" id="btn-col-run" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700">▶ Chạy mô phỏng</button>
+      <button onclick="resetCol()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700">↺ Đặt lại</button>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-5 text-xs">
+      <label class="block">Khối lượng $m_1$: <strong id="val-m1">${colState.m1}</strong> kg
+        <input type="range" min="1" max="10" step="0.5" value="${colState.m1}" oninput="updateColParam('m1',this.value)" class="w-full mt-1 accent-blue-600" />
+      </label>
+      <label class="block">Vận tốc $v_1$: <strong id="val-v1">${colState.v1}</strong> m/s
+        <input type="range" min="-8" max="8" step="0.5" value="${colState.v1}" oninput="updateColParam('v1',this.value)" class="w-full mt-1 accent-blue-600" />
+      </label>
+      <label class="block">Khối lượng $m_2$: <strong id="val-m2">${colState.m2}</strong> kg
+        <input type="range" min="1" max="10" step="0.5" value="${colState.m2}" oninput="updateColParam('m2',this.value)" class="w-full mt-1 accent-rose-600" />
+      </label>
+      <label class="block">Vận tốc $v_2$: <strong id="val-v2">${colState.v2}</strong> m/s
+        <input type="range" min="-8" max="8" step="0.5" value="${colState.v2}" oninput="updateColParam('v2',this.value)" class="w-full mt-1 accent-rose-600" />
+      </label>
+    </div>
+
+    <div id="col-telemetry" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs"></div>
+  `;
+  renderMath(ws);
+  resetCol();
+}
+
+function setColMode(m) {
+  colState.mode = m;
+  initLab1Collision();
+}
+function updateColParam(k, v) {
+  colState[k] = parseFloat(v);
+  document.getElementById('val-' + k).textContent = v;
+  resetCol();
+}
+function resetCol() {
+  colState.running = false;
+  colState.collided = false;
+  colState.curV1 = colState.v1;
+  colState.curV2 = colState.v2;
+  const c = document.getElementById('canvas-lab1');
+  if (c) {
+    c.width = c.clientWidth;
+    c.height = c.clientHeight;
+    colState.x1 = c.width * 0.25;
+    colState.x2 = c.width * 0.72;
+  }
+  const btn = document.getElementById('btn-col-run');
+  if (btn) btn.textContent = '▶ Chạy mô phỏng';
+  updateColTelemetry();
+  drawColCanvas();
+}
+function toggleColRun() {
+  colState.running = !colState.running;
+  document.getElementById('btn-col-run').textContent = colState.running ? '⏸ Tạm dừng' : '▶ Tiếp tục';
+  if (colState.running) loopCol();
+}
+function updateColTelemetry() {
+  const { m1, m2, v1, v2, mode } = colState;
+  const p = m1 * v1 + m2 * v2;
+  const kBefore = 0.5 * m1 * v1 * v1 + 0.5 * m2 * v2 * v2;
+  let v1p, v2p;
+  if (mode === 'elastic') {
+    v1p = ((m1 - m2) * v1 + 2 * m2 * v2) / (m1 + m2);
+    v2p = ((m2 - m1) * v2 + 2 * m1 * v1) / (m1 + m2);
+  } else {
+    v1p = v2p = p / (m1 + m2);
+  }
+  const kAfter = 0.5 * m1 * v1p * v1p + 0.5 * m2 * v2p * v2p;
+  const Q = Math.max(0, kBefore - kAfter);
+  const el = document.getElementById('col-telemetry');
+  if (!el) return;
+  el.innerHTML = `
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">Vận tốc sau:<br><strong class="text-sm text-blue-600 dark:text-blue-400">v₁'=${v1p.toFixed(2)}, v₂'=${v2p.toFixed(2)} m/s</strong></div>
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">Tổng động lượng p:<br><strong class="text-sm">${p.toFixed(2)} kg·m/s (Bảo toàn)</strong></div>
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">Động năng trước → sau:<br><strong class="text-sm">${kBefore.toFixed(1)} J → ${kAfter.toFixed(1)} J</strong></div>
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">Nhiệt lượng tỏa ra Q:<br><strong class="text-sm text-rose-600 dark:text-rose-400">${Q.toFixed(2)} J</strong></div>
+  `;
+}
+function drawColCanvas() {
+  const c = document.getElementById('canvas-lab1');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  const dark = state.darkMode;
+  ctx.clearRect(0, 0, W, H);
+  // Floor
+  ctx.strokeStyle = dark ? '#334155' : '#cbd5e1';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, H - 40); ctx.lineTo(W, H - 40); ctx.stroke();
+
+  const r1 = 22 + colState.m1 * 2.5;
+  const r2 = 22 + colState.m2 * 2.5;
+
+  // Box 1
+  ctx.fillStyle = '#3b82f6';
+  ctx.beginPath(); ctx.roundRect(colState.x1 - r1, H - 40 - r1*1.4, r1*2, r1*1.4, 8); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Inter'; ctx.textAlign = 'center';
+  ctx.fillText(`m₁=${colState.m1}kg`, colState.x1, H - 40 - r1*0.7 + 4);
+
+  // Box 2
+  ctx.fillStyle = '#f43f5e';
+  ctx.beginPath(); ctx.roundRect(colState.x2 - r2, H - 40 - r2*1.4, r2*2, r2*1.4, 8); ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.fillText(`m₂=${colState.m2}kg`, colState.x2, H - 40 - r2*0.7 + 4);
+
+  // Velocity labels
+  ctx.fillStyle = dark ? '#e2e8f0' : '#1e293b';
+  ctx.font = '600 12px Inter';
+  ctx.fillText(`v₁ = ${colState.curV1.toFixed(1)} m/s`, colState.x1, H - 48 - r1*1.4);
+  ctx.fillText(`v₂ = ${colState.curV2.toFixed(1)} m/s`, colState.x2, H - 48 - r2*1.4);
+}
+function loopCol() {
+  if (!colState.running) return;
+  const c = document.getElementById('canvas-lab1');
+  if (!c) return;
+  const r1 = 22 + colState.m1 * 2.5;
+  const r2 = 22 + colState.m2 * 2.5;
+  const scale = 18;
+  colState.x1 += colState.curV1 * (scale / 60);
+  colState.x2 += colState.curV2 * (scale / 60);
+
+  // Collision check
+  if (!colState.collided && colState.x1 + r1 >= colState.x2 - r2) {
+    colState.collided = true;
+    const { m1, m2, curV1: v1, curV2: v2, mode } = colState;
+    if (mode === 'elastic') {
+      colState.curV1 = ((m1 - m2) * v1 + 2 * m2 * v2) / (m1 + m2);
+      colState.curV2 = ((m2 - m1) * v2 + 2 * m1 * v1) / (m1 + m2);
+    } else {
+      const vp = (m1 * v1 + m2 * v2) / (m1 + m2);
+      colState.curV1 = vp;
+      colState.curV2 = vp;
+    }
+    const overlap = (colState.x1 + r1) - (colState.x2 - r2);
+    colState.x1 -= overlap / 2;
+    colState.x2 += overlap / 2;
+  }
+
+  // Wall bounds
+  if (colState.x1 - r1 < 10) { colState.x1 = 10 + r1; colState.curV1 = Math.abs(colState.curV1); }
+  if (colState.x2 + r2 > c.width - 10) { colState.x2 = c.width - 10 - r2; colState.curV2 = -Math.abs(colState.curV2); }
+
+  drawColCanvas();
+  labAnimId = requestAnimationFrame(loopCol);
+}
+
+// --- LAB 2: THERMODYNAMICS p-V & CARNOT ---
+let thermoState = { mode: 'carnot', T1: 600, T2: 300, V1: 1, V2: 2.5, gamma: 1.4 };
+
+function initLab2Thermo() {
+  const ws = document.getElementById('lab-workspace');
+  if (!ws) return;
+  ws.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div>
+        <h3 class="font-bold text-base">Đồ thị p–V & Chu trình Carnot (Chương 3 & 4)</h3>
+        <p class="text-xs text-slate-500">Vùng tô bóng biểu diễn công $A = \\int p\\,dV$ của 1 mol khí lý tưởng.</p>
+      </div>
+      <select onchange="thermoState.mode=this.value; drawThermo()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+        <option value="carnot" ${thermoState.mode==='carnot'?'selected':''}>Chu trình Carnot hoàn chỉnh</option>
+        <option value="isobaric" ${thermoState.mode==='isobaric'?'selected':''}>Quá trình Đẳng áp</option>
+        <option value="isochoric" ${thermoState.mode==='isochoric'?'selected':''}>Quá trình Đẳng tích</option>
+        <option value="isothermal" ${thermoState.mode==='isothermal'?'selected':''}>Quá trình Đẳng nhiệt</option>
+        <option value="adiabatic" ${thermoState.mode==='adiabatic'?'selected':''}>Quá trình Đoạn nhiệt</option>
+      </select>
+    </div>
+
+    <div class="w-full h-72 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 mb-4">
+      <canvas id="canvas-lab2" class="w-full h-full block"></canvas>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-4 text-xs">
+      <label class="block">Nguồn nóng $T_1$: <strong id="tv-T1">${thermoState.T1}</strong> K
+        <input type="range" min="400" max="900" step="20" value="${thermoState.T1}" oninput="updateThermo('T1',this.value)" class="w-full mt-1 accent-rose-600" />
+      </label>
+      <label class="block">Nguồn lạnh $T_2$: <strong id="tv-T2">${thermoState.T2}</strong> K
+        <input type="range" min="200" max="380" step="10" value="${thermoState.T2}" oninput="updateThermo('T2',this.value)" class="w-full mt-1 accent-blue-600" />
+      </label>
+      <label class="block">Thể tích $V_1$: <strong id="tv-V1">${thermoState.V1}</strong> L
+        <input type="range" min="0.5" max="2" step="0.1" value="${thermoState.V1}" oninput="updateThermo('V1',this.value)" class="w-full mt-1 accent-indigo-600" />
+      </label>
+      <label class="block">Thể tích $V_2$: <strong id="tv-V2">${thermoState.V2}</strong> L
+        <input type="range" min="2.2" max="4.5" step="0.1" value="${thermoState.V2}" oninput="updateThermo('V2',this.value)" class="w-full mt-1 accent-indigo-600" />
+      </label>
+      <label class="block">Hệ số $\\gamma$: <strong id="tv-gamma">${thermoState.gamma}</strong>
+        <select onchange="updateThermo('gamma',this.value)" class="w-full mt-1 px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">
+          <option value="1.67" ${thermoState.gamma==1.67?'selected':''}>1.67 (Đơn ng.tử)</option>
+          <option value="1.4" ${thermoState.gamma==1.4?'selected':''}>1.40 (Lưỡng ng.tử)</option>
+          <option value="1.33" ${thermoState.gamma==1.33?'selected':''}>1.33 (Đa ng.tử)</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="thermo-telemetry" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs"></div>
+  `;
+  renderMath(ws);
+  drawThermo();
+}
+
+function updateThermo(k, v) {
+  thermoState[k] = parseFloat(v);
+  const el = document.getElementById('tv-' + k);
+  if (el) el.textContent = v;
+  drawThermo();
+}
+
+function drawThermo() {
+  const c = document.getElementById('canvas-lab2');
+  if (!c) return;
+  c.width = c.clientWidth;
+  c.height = c.clientHeight;
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  const pad = { l: 55, r: 25, t: 25, b: 40 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+  const dark = state.darkMode;
+  const R = 8.31;
+  const { T1, T2, V1, V2, gamma, mode } = thermoState;
+
+  ctx.clearRect(0, 0, W, H);
+  // Axes
+  ctx.strokeStyle = dark ? '#64748b' : '#475569';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, H - pad.b); ctx.lineTo(W - pad.r, H - pad.b);
+  ctx.stroke();
+  ctx.fillStyle = dark ? '#cbd5e1' : '#334155';
+  ctx.font = 'bold 12px Inter';
+  ctx.fillText('p', pad.l - 18, pad.t + 8);
+  ctx.fillText('V (L)', W - pad.r - 22, H - pad.b + 25);
+
+  const maxV = 9;
+  const maxP = (R * 900) / 0.5;
+  const toX = v => pad.l + (v / maxV) * pw;
+  const toY = p => (H - pad.b) - Math.min(1, p / maxP) * ph;
+
+  let A = 0, Q1 = 0, Q2 = 0, eta = (1 - T2 / T1) * 100;
+
+  if (mode === 'carnot') {
+    const ratio = Math.pow(T1 / T2, 1 / (gamma - 1));
+    const V3 = Math.min(maxV - 0.3, V2 * ratio);
+    const V4 = Math.min(maxV - 0.5, V1 * ratio);
+    const pts = [];
+    // 1->2 isothermal T1
+    for (let i = 0; i <= 25; i++) { const v = V1 + (V2 - V1) * i / 25; pts.push([v, R * T1 / v]); }
+    // 2->3 adiabatic
+    const k23 = (R * T1 / V2) * Math.pow(V2, gamma);
+    for (let i = 1; i <= 25; i++) { const v = V2 + (V3 - V2) * i / 25; pts.push([v, k23 / Math.pow(v, gamma)]); }
+    // 3->4 isothermal T2
+    for (let i = 1; i <= 25; i++) { const v = V3 + (V4 - V3) * i / 25; pts.push([v, R * T2 / v]); }
+    // 4->1 adiabatic
+    const k41 = (R * T1 / V1) * Math.pow(V1, gamma);
+    for (let i = 1; i <= 25; i++) { const v = V4 + (V1 - V4) * i / 25; pts.push([v, k41 / Math.pow(v, gamma)]); }
+
+    ctx.fillStyle = dark ? 'rgba(59,130,246,0.28)' : 'rgba(59,130,246,0.22)';
+    ctx.beginPath();
+    pts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(toX(pt[0]), toY(pt[1])) : ctx.lineTo(toX(pt[0]), toY(pt[1])));
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 2.5; ctx.stroke();
+
+    Q1 = R * T1 * Math.log(V2 / V1);
+    A = Q1 * (1 - T2 / T1);
+    Q2 = Q1 - A;
+  } else {
+    const pts = [];
+    const p1 = R * T1 / V1;
+    if (mode === 'isobaric') {
+      pts.push([V1, p1], [V2, p1]);
+      A = p1 * (V2 - V1);
+      Q1 = A * gamma / (gamma - 1);
+    } else if (mode === 'isochoric') {
+      const p2 = R * T2 / V1;
+      pts.push([V1, p1], [V1, p2]);
+      A = 0; Q1 = (R / (gamma - 1)) * (T2 - T1);
+    } else if (mode === 'isothermal') {
+      for (let i = 0; i <= 40; i++) { const v = V1 + (V2 - V1) * i / 40; pts.push([v, R * T1 / v]); }
+      A = R * T1 * Math.log(V2 / V1); Q1 = A;
+    } else if (mode === 'adiabatic') {
+      const k = p1 * Math.pow(V1, gamma);
+      for (let i = 0; i <= 40; i++) { const v = V1 + (V2 - V1) * i / 40; pts.push([v, k / Math.pow(v, gamma)]); }
+      const p2 = k / Math.pow(V2, gamma);
+      A = (p1 * V1 - p2 * V2) / (gamma - 1); Q1 = 0;
+    }
+    if (mode !== 'isochoric') {
+      ctx.fillStyle = dark ? 'rgba(249,115,22,0.28)' : 'rgba(249,115,22,0.22)';
+      ctx.beginPath();
+      ctx.moveTo(toX(pts[0][0]), H - pad.b);
+      pts.forEach(pt => ctx.lineTo(toX(pt[0]), toY(pt[1])));
+      ctx.lineTo(toX(pts[pts.length - 1][0]), H - pad.b);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.strokeStyle = '#f97316'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    pts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(toX(pt[0]), toY(pt[1])) : ctx.lineTo(toX(pt[0]), toY(pt[1])));
+    ctx.stroke();
+  }
+
+  document.getElementById('thermo-telemetry').innerHTML = `
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">Hiệu suất Carnot η:<br><strong class="text-sm text-emerald-600 dark:text-emerald-400">${eta.toFixed(1)}%</strong></div>
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">Công sinh ra A:<br><strong class="text-sm text-blue-600 dark:text-blue-400">${A.toFixed(0)} J</strong></div>
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">Nhiệt lượng Q₁:<br><strong class="text-sm text-rose-600 dark:text-rose-400">${Q1.toFixed(0)} J</strong></div>
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">Nhiệt nhả |Q₂|:<br><strong class="text-sm">${Q2.toFixed(0)} J</strong></div>
+  `;
+}
+
+// --- LAB 3: ELECTROSTATICS & CIRCUIT ---
+let charges = [{ x: 0.35, y: 0.5, q: 1 }, { x: 0.65, y: 0.5, q: -1 }];
+let dragChargeIdx = -1;
+let addChargeSign = 1;
+let circuitState = { E: 12, r: 2, R: 2, phase: 0 };
+
+function initLab3ElectroCircuit() {
+  const ws = document.getElementById('lab-workspace');
+  if (!ws) return;
+  ws.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div>
+        <h3 class="font-bold text-base">Phòng thí nghiệm Điện học (Chương 5 & 6)</h3>
+        <p class="text-xs text-slate-500">Chuyển đổi giữa bản đồ điện trường tĩnh và mạch điện nguồn không đổi.</p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="state.lab3Mode='electro'; initLab3ElectroCircuit()" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${state.lab3Mode==='electro'?'bg-blue-600 text-white':'bg-slate-100 dark:bg-slate-800'}">A. Trường tĩnh điện</button>
+        <button onclick="state.lab3Mode='circuit'; initLab3ElectroCircuit()" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${state.lab3Mode==='circuit'?'bg-blue-600 text-white':'bg-slate-100 dark:bg-slate-800'}">B. Mạch điện nguồn</button>
+      </div>
+    </div>
+    <div id="lab3-body"></div>
+  `;
+  if (state.lab3Mode === 'electro') renderLab3Electro();
+  else renderLab3Circuit();
+}
+
+function renderLab3Electro() {
+  document.getElementById('lab3-body').innerHTML = `
+    <div class="flex flex-wrap items-center gap-2 mb-3 text-xs">
+      <button onclick="addChargeSign=1; showToast('Click lên khung để đặt điện tích +q')" class="px-3 py-1.5 rounded-xl bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300 font-semibold">+ Đặt điện tích (+q)</button>
+      <button onclick="addChargeSign=-1; showToast('Click lên khung để đặt điện tích -q')" class="px-3 py-1.5 rounded-xl bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 font-semibold">− Đặt điện tích (-q)</button>
+      <button onclick="charges=[{x:0.35,y:0.5,q:1},{x:0.65,y:0.5,q:-1}]; drawElectro()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-semibold">Lưỡng cực điện</button>
+      <button onclick="charges=[]; drawElectro()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-semibold">Xóa tất cả</button>
+      <span class="text-slate-500 ml-auto">Kéo thả điện tích để thay đổi vị trí</span>
+    </div>
+    <div class="w-full h-72 sm:h-80 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950">
+      <canvas id="canvas-electro" class="w-full h-full block cursor-crosshair"></canvas>
+    </div>
+  `;
+  const c = document.getElementById('canvas-electro');
+  c.width = c.clientWidth; c.height = c.clientHeight;
+
+  const getPos = e => {
+    const rect = c.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return { x: (clientX - rect.left) / rect.width, y: (clientY - rect.top) / rect.height };
+  };
+  const onDown = e => {
+    const p = getPos(e);
+    dragChargeIdx = charges.findIndex(ch => Math.hypot((ch.x - p.x) * c.width, (ch.y - p.y) * c.height) < 22);
+    if (dragChargeIdx === -1) {
+      charges.push({ x: p.x, y: p.y, q: addChargeSign });
+      drawElectro();
+    }
+  };
+  const onMove = e => {
+    if (dragChargeIdx === -1) return;
+    if (e.touches) e.preventDefault();
+    const p = getPos(e);
+    charges[dragChargeIdx].x = Math.max(0.05, Math.min(0.95, p.x));
+    charges[dragChargeIdx].y = Math.max(0.05, Math.min(0.95, p.y));
+    drawElectro();
+  };
+  const onUp = () => { dragChargeIdx = -1; };
+
+  c.addEventListener('mousedown', onDown);
+  c.addEventListener('mousemove', onMove);
+  window.addEventListener('mouseup', onUp);
+  c.addEventListener('touchstart', onDown, { passive: true });
+  c.addEventListener('touchmove', onMove, { passive: false });
+  window.addEventListener('touchend', onUp);
+  drawElectro();
+}
+
+function drawElectro() {
+  const c = document.getElementById('canvas-electro');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  ctx.clearRect(0, 0, W, H);
+
+  // Vector field grid
+  const step = 28;
+  for (let x = step / 2; x < W; x += step) {
+    for (let y = step / 2; y < H; y += step) {
+      let ex = 0, ey = 0;
+      for (const ch of charges) {
+        const dx = x - ch.x * W, dy = y - ch.y * H;
+        const r2 = dx * dx + dy * dy + 250;
+        const r = Math.sqrt(r2);
+        const mag = (ch.q * 6000) / r2;
+        ex += mag * (dx / r);
+        ey += mag * (dy / r);
+      }
+      const emag = Math.hypot(ex, ey);
+      if (emag > 0.02) {
+        const len = Math.min(18, Math.log1p(emag * 8) * 6);
+        const ux = ex / emag, uy = ey / emag;
+        const alpha = Math.min(0.85, 0.25 + emag * 0.4);
+        ctx.strokeStyle = state.darkMode ? `rgba(56,189,248,${alpha})` : `rgba(37,99,235,${alpha})`;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(x - ux * len / 2, y - uy * len / 2);
+        ctx.lineTo(x + ux * len / 2, y + uy * len / 2);
+        ctx.stroke();
+        // Arrowhead
+        ctx.beginPath();
+        ctx.arc(x + ux * len / 2, y + uy * len / 2, 1.8, 0, Math.PI * 2);
+        ctx.fillStyle = ctx.strokeStyle;
+        ctx.fill();
+      }
+    }
+  }
+
+  // Draw charges
+  for (const ch of charges) {
+    const cx = ch.x * W, cy = ch.y * H;
+    ctx.beginPath(); ctx.arc(cx, cy, 15, 0, Math.PI * 2);
+    ctx.fillStyle = ch.q > 0 ? '#ef4444' : '#3b82f6';
+    ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 16px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(ch.q > 0 ? '+' : '−', cx, cy + 1);
+  }
+}
+
+function renderLab3Circuit() {
+  document.getElementById('lab3-body').innerHTML = `
+    <div class="grid md:grid-cols-2 gap-4 mb-4">
+      <div class="h-60 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950">
+        <canvas id="canvas-circuit" class="w-full h-full block"></canvas>
+      </div>
+      <div class="h-60 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950">
+        <canvas id="canvas-pgraph" class="w-full h-full block"></canvas>
+      </div>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-4 mb-4 text-xs">
+      <label class="block">Suất điện động $\\mathcal{E}$: <strong id="cv-E">${circuitState.E}</strong> V
+        <input type="range" min="3" max="24" step="1" value="${circuitState.E}" oninput="updateCircuit('E',this.value)" class="w-full mt-1 accent-blue-600" />
+      </label>
+      <label class="block">Điện trở trong $r$: <strong id="cv-r">${circuitState.r}</strong> $\\Omega$
+        <input type="range" min="0.5" max="6" step="0.5" value="${circuitState.r}" oninput="updateCircuit('r',this.value)" class="w-full mt-1 accent-rose-600" />
+      </label>
+      <label class="block">Điện trở ngoài $R$: <strong id="cv-R">${circuitState.R}</strong> $\\Omega$
+        <input type="range" min="0.5" max="12" step="0.5" value="${circuitState.R}" oninput="updateCircuit('R',this.value)" class="w-full mt-1 accent-emerald-600" />
+      </label>
+    </div>
+    <div id="circuit-telemetry" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs"></div>
+  `;
+  renderMath(document.getElementById('lab3-body'));
+  updateCircuitTelemetry();
+  drawPGraph();
+  loopCircuit();
+}
+
+function updateCircuit(k, v) {
+  circuitState[k] = parseFloat(v);
+  document.getElementById('cv-' + k).textContent = v;
+  updateCircuitTelemetry();
+  drawPGraph();
+}
+
+function updateCircuitTelemetry() {
+  const { E, r, R } = circuitState;
+  const I = E / (R + r);
+  const U = I * R;
+  const P = I * I * R;
+  const H = (R / (R + r)) * 100;
+  const isMax = Math.abs(R - r) < 0.01;
+  document.getElementById('circuit-telemetry').innerHTML = `
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">Dòng điện I:<br><strong class="text-sm text-blue-600 dark:text-blue-400">${I.toFixed(2)} A</strong></div>
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">Hiệu điện thế U:<br><strong class="text-sm">${U.toFixed(2)} V</strong></div>
+    <div class="p-3 rounded-xl ${isMax?'bg-emerald-100 dark:bg-emerald-900/40 border border-emerald-400':'bg-slate-50 dark:bg-slate-800'}">Công suất ngoài P:<br><strong class="text-sm text-emerald-600 dark:text-emerald-400">${P.toFixed(2)} W ${isMax?'(Cực đại!)':''}</strong></div>
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">Hiệu suất nguồn H:<br><strong class="text-sm">${H.toFixed(1)}%</strong></div>
+  `;
+}
+
+function drawPGraph() {
+  const c = document.getElementById('canvas-pgraph');
+  if (!c) return;
+  c.width = c.clientWidth; c.height = c.clientHeight;
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  const pad = { l: 42, r: 18, t: 22, b: 32 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+  const { E, r, R } = circuitState;
+  const Pmax = (E * E) / (4 * r);
+  const maxR = 12;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.strokeStyle = state.darkMode ? '#64748b' : '#475569';
+  ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, H - pad.b); ctx.lineTo(W - pad.r, H - pad.b); ctx.stroke();
+  ctx.fillStyle = state.darkMode ? '#cbd5e1' : '#334155';
+  ctx.font = 'bold 11px Inter';
+  ctx.fillText('P (W)', 8, pad.t + 6);
+  ctx.fillText('R (Ω)', W - 40, H - 8);
+
+  const toX = rv => pad.l + (rv / maxR) * pw;
+  const toY = pv => (H - pad.b) - (pv / (Pmax * 1.15)) * ph;
+
+  ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  for (let i = 0; i <= 100; i++) {
+    const rv = (maxR * i) / 100;
+    const pv = (E * E * rv) / Math.pow(rv + r, 2);
+    if (i === 0) ctx.moveTo(toX(rv), toY(pv)); else ctx.lineTo(toX(rv), toY(pv));
+  }
+  ctx.stroke();
+
+  // Pmax marker at R = r
+  ctx.setLineDash([4, 4]); ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(toX(r), H - pad.b); ctx.lineTo(toX(r), toY(Pmax)); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#f59e0b'; ctx.fillText(`Pmax (R=r)`, toX(r) + 4, toY(Pmax) - 4);
+
+  // Current R dot
+  const curP = (E * E * R) / Math.pow(R + r, 2);
+  ctx.beginPath(); ctx.arc(toX(R), toY(curP), 6, 0, Math.PI * 2);
+  ctx.fillStyle = '#3b82f6'; ctx.fill();
+}
+
+function loopCircuit() {
+  const c = document.getElementById('canvas-circuit');
+  if (!c || state.activeTab !== 'labs' || state.activeLab !== 3 || state.lab3Mode !== 'circuit') return;
+  c.width = c.clientWidth; c.height = c.clientHeight;
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  const { E, r, R } = circuitState;
+  const I = E / (R + r);
+  circuitState.phase = (circuitState.phase + I * 0.4) % 24;
+
+  ctx.clearRect(0, 0, W, H);
+  const x1 = W * 0.2, x2 = W * 0.8, y1 = H * 0.25, y2 = H * 0.75;
+  ctx.strokeStyle = state.darkMode ? '#94a3b8' : '#334155';
+  ctx.lineWidth = 2.5;
+  ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
+
+  // Moving current dots
+  ctx.fillStyle = '#3b82f6';
+  for (let x = x1 + circuitState.phase; x < x2; x += 24) {
+    ctx.beginPath(); ctx.arc(x, y1, 3.5, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(x2 - (x - x1), y2, 3.5, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Top: Resistor R
+  ctx.fillStyle = '#10b981';
+  ctx.fillRect((x1 + x2) / 2 - 36, y1 - 12, 72, 24);
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Inter'; ctx.textAlign = 'center';
+  ctx.fillText(`R = ${R} Ω`, (x1 + x2) / 2, y1 + 4);
+
+  // Bottom: Source (E, r)
+  ctx.fillStyle = '#ef4444';
+  ctx.fillRect((x1 + x2) / 2 - 48, y2 - 14, 96, 28);
+  ctx.fillStyle = '#fff';
+  ctx.fillText(`E=${E}V, r=${r}Ω`, (x1 + x2) / 2, y2 + 4);
+
+  labAnimId = requestAnimationFrame(loopCircuit);
+}
+
+// ============================================================================
+// 7. TAB 4: FORMULAS & 3D FLASHCARDS
+// ============================================================================
+let formulaSubTab = 'list'; // 'list' | 'flashcard' | 'constants'
+let formulaFilterCh = 0;
+let formulaSearch = '';
+let fcIndex = 0;
+let fcFlipped = false;
+
+function renderFormulas(el) {
+  el.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex gap-2">
+        <button onclick="formulaSubTab='list'; renderFormulas(document.getElementById('app-content')); lucide.createIcons(); renderMath(document.getElementById('app-content'))" class="px-4 py-2 rounded-xl text-sm font-semibold ${formulaSubTab==='list'?'bg-blue-600 text-white':'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">Danh sách công thức</button>
+        <button onclick="formulaSubTab='flashcard'; fcFlipped=false; renderFormulas(document.getElementById('app-content')); lucide.createIcons(); renderMath(document.getElementById('app-content'))" class="px-4 py-2 rounded-xl text-sm font-semibold ${formulaSubTab==='flashcard'?'bg-blue-600 text-white':'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">Flashcard 3D (${state.knownFlashcards.length}/${FORMULAS.length})</button>
+        <button onclick="formulaSubTab='constants'; renderFormulas(document.getElementById('app-content')); lucide.createIcons(); renderMath(document.getElementById('app-content'))" class="px-4 py-2 rounded-xl text-sm font-semibold ${formulaSubTab==='constants'?'bg-blue-600 text-white':'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">Hằng số & SI</button>
+      </div>
+    </div>
+    <div id="formula-body"></div>
+  `;
+
+  const body = document.getElementById('formula-body');
+  if (formulaSubTab === 'list') {
+    const filtered = FORMULAS.filter(f =>
+      (formulaFilterCh === 0 || f.ch === formulaFilterCh) &&
+      (f.title.toLowerCase().includes(formulaSearch.toLowerCase()) || f.desc.toLowerCase().includes(formulaSearch.toLowerCase()))
+    );
+    body.innerHTML = `
+      <div class="flex flex-col sm:flex-row gap-3 mb-4">
+        <input type="text" value="${formulaSearch}" oninput="formulaSearch=this.value; renderFormulas(document.getElementById('app-content')); renderMath(document.getElementById('app-content'))" placeholder="Tìm nhanh định luật, công thức..." class="flex-1 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <select onchange="formulaFilterCh=parseInt(this.value); renderFormulas(document.getElementById('app-content')); renderMath(document.getElementById('app-content'))" class="px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm">
+          <option value="0" ${formulaFilterCh===0?'selected':''}>Tất cả 6 chương</option>
+          ${[1,2,3,4,5,6].map(n => `<option value="${n}" ${formulaFilterCh===n?'selected':''}>Chương ${n}</option>`).join('')}
+        </select>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4">
+        ${filtered.map(f => `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex justify-between items-center mb-1.5">
+              <span class="font-bold text-sm text-slate-900 dark:text-white">${f.title}</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">Chương ${f.ch}</span>
+            </div>
+            <div class="py-2.5 px-3 my-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-center overflow-x-auto">${f.formula}</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">${f.desc}</p>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  } else if (formulaSubTab === 'flashcard') {
+    const f = FORMULAS[fcIndex % FORMULAS.length];
+    const isKnown = state.knownFlashcards.includes(f.id);
+    body.innerHTML = `
+      <div class="max-w-xl mx-auto">
+        <div class="flex justify-between items-center text-xs text-slate-500 mb-3">
+          <span>Thẻ ${(fcIndex % FORMULAS.length) + 1} / ${FORMULAS.length} (Chương ${f.ch})</span>
+          <span class="${isKnown ? 'text-emerald-600 font-semibold' : ''}">${isKnown ? '✓ Đã thuộc' : 'Chưa thuộc'}</span>
+        </div>
+        <div onclick="flipCard()" class="perspective-1000 cursor-pointer h-64 w-full select-none">
+          <div id="fc-inner" class="relative w-full h-full transform-style-3d ${fcFlipped ? 'rotate-y-180' : ''}">
+            <!-- Front -->
+            <div class="absolute inset-0 backface-hidden bg-white dark:bg-slate-900 rounded-2xl border-2 border-blue-200 dark:border-blue-900 shadow-md p-6 flex flex-col items-center justify-center text-center">
+              <span class="text-xs font-semibold text-blue-600 dark:text-blue-400 mb-2">CHƯƠNG ${f.ch} • BẤM ĐỂ LẬT THẺ</span>
+              <h4 class="text-xl font-extrabold text-slate-900 dark:text-white">${f.title}</h4>
+              <p class="text-xs text-slate-400 mt-4">Hãy nhớ lại công thức trước khi lật!</p>
+            </div>
+            <!-- Back -->
+            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-2xl shadow-md p-6 flex flex-col items-center justify-center text-center">
+              <div class="text-lg sm:text-xl font-bold bg-white/15 px-4 py-3 rounded-xl mb-3 max-w-full overflow-x-auto">${f.formula}</div>
+              <p class="text-sm text-blue-100">${f.desc}</p>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-5">
+          <button onclick="fcIndex=(fcIndex-1+FORMULAS.length)%FORMULAS.length; fcFlipped=false; renderFormulas(document.getElementById('app-content')); renderMath(document.getElementById('app-content'))" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-semibold">← Thẻ trước</button>
+          <button onclick="markFlashcard('${f.id}', false)" class="px-4 py-2 rounded-xl bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 text-xs font-semibold">Cần ôn lại</button>
+          <button onclick="markFlashcard('${f.id}', true)" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">✓ Đã nhớ</button>
+          <button onclick="fcIndex=(fcIndex+1)%FORMULAS.length; fcFlipped=false; renderFormulas(document.getElementById('app-content')); renderMath(document.getElementById('app-content'))" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-semibold">Thẻ sau →</button>
+        </div>
+      </div>
+    `;
+  } else {
+    body.innerHTML = `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-slate-50 dark:bg-slate-800/70 text-xs uppercase text-slate-500">
+            <tr><th class="p-3.5">Tên hằng số</th><th class="p-3.5">Ký hiệu</th><th class="p-3.5">Giá trị trong hệ SI</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            ${CONSTANTS_SI.map(c => `<tr><td class="p-3.5 font-medium">${c.name}</td><td class="p-3.5">${c.sym}</td><td class="p-3.5 font-semibold text-blue-600 dark:text-blue-400">${c.val}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+}
+
+function flipCard() {
+  fcFlipped = !fcFlipped;
+  const inner = document.getElementById('fc-inner');
+  if (inner) inner.classList.toggle('rotate-y-180', fcFlipped);
+}
+
+function markFlashcard(id, known) {
+  const idx = state.knownFlashcards.indexOf(id);
+  if (known && idx === -1) state.knownFlashcards.push(id);
+  if (!known && idx !== -1) state.knownFlashcards.splice(idx, 1);
+  saveState();
+  fcIndex = (fcIndex + 1) % FORMULAS.length;
+  fcFlipped = false;
+  renderFormulas(document.getElementById('app-content'));
+  renderMath(document.getElementById('app-content'));
+}
+
+// ============================================================================
+// 8. TAB 5: PRACTICE (30 MCQs + TIMED EXAMS + 6 ESSAYS)
+// ============================================================================
+let practiceSubTab = 'quiz'; // 'quiz' | 'essay'
+let quizSession = null;
+let quizTimerId = null;
+
+function stopQuizTimer() {
+  if (quizTimerId) { clearInterval(quizTimerId); quizTimerId = null; }
+}
+
+function startQuiz(mode, ch = 1) {
+  stopQuizTimer();
+  let questions = [];
+  let duration = 0;
+  let title = '';
+  if (mode === 'chapter') {
+    questions = QUIZ_BANK.filter(q => q.ch === ch);
+    title = `Luyện tập Chương ${ch} (${questions.length} câu)`;
+  } else if (mode === 'midterm') {
+    questions = [...QUIZ_BANK.filter(q => q.ch <= 3)].sort(() => Math.random() - 0.5).slice(0, 15);
+    duration = 20 * 60;
+    title = 'Thi thử Giữa kỳ (Chương 1–3 • 15 câu • 20 phút)';
+  } else {
+    questions = [...QUIZ_BANK].sort(() => Math.random() - 0.5).slice(0, 20);
+    duration = 30 * 60;
+    title = 'Thi thử Cuối kỳ Tổng hợp (6 Chương • 20 câu • 30 phút)';
+  }
+  quizSession = { mode, title, questions, answers: {}, submitted: false, timeLeft: duration };
+  renderPractice(document.getElementById('app-content'));
+  lucide.createIcons();
+  renderMath(document.getElementById('app-content'));
+
+  if (duration > 0) {
+    quizTimerId = setInterval(() => {
+      if (!quizSession || quizSession.submitted) return stopQuizTimer();
+      quizSession.timeLeft--;
+      const tEl = document.getElementById('quiz-timer');
+      if (tEl) {
+        const m = String(Math.floor(quizSession.timeLeft / 60)).padStart(2, '0');
+        const s = String(quizSession.timeLeft % 60).padStart(2, '0');
+        tEl.textContent = `${m}:${s}`;
+      }
+      if (quizSession.timeLeft <= 0) submitQuiz();
+    }, 1000);
+  }
+}
+
+function answerQuiz(qId, optIdx) {
+  if (!quizSession || quizSession.submitted) return;
+  quizSession.answers[qId] = optIdx;
+  if (quizSession.mode === 'chapter') {
+    renderPractice(document.getElementById('app-content'));
+    renderMath(document.getElementById('app-content'));
+  } else {
+    document.querySelectorAll(`[data-qid="${qId}"]`).forEach((btn, i) => {
+      btn.className = `w-full text-left p-3 rounded-xl text-sm border transition-all ${
+        i === optIdx ? 'bg-blue-50 dark:bg-blue-900/40 border-blue-500 font-semibold' : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
+      }`;
+    });
+  }
+}
+
+function submitQuiz() {
+  if (!quizSession) return;
+  stopQuizTimer();
+  quizSession.submitted = true;
+  renderPractice(document.getElementById('app-content'));
+  lucide.createIcons();
+  renderMath(document.getElementById('app-content'));
+}
+
+function getCLORubric(pct) {
+  if (pct < 40) return { label: 'Fail (Below Expectation)', color: 'rose' };
+  if (pct < 55) return { label: 'Beginning (Needs Improvement)', color: 'orange' };
+  if (pct < 70) return { label: 'Developing (Marginally Adequate)', color: 'amber' };
+  if (pct < 85) return { label: 'Sufficient (Meet Expectation)', color: 'blue' };
+  return { label: 'Exemplary (Exceeds Expectations)', color: 'emerald' };
+}
+
+function renderPractice(el) {
+  el.innerHTML = `
+    <div class="flex gap-2">
+      <button onclick="practiceSubTab='quiz'; renderPractice(document.getElementById('app-content')); lucide.createIcons(); renderMath(document.getElementById('app-content'))" class="px-4 py-2 rounded-xl text-sm font-semibold ${practiceSubTab==='quiz'?'bg-blue-600 text-white':'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">Trắc nghiệm (30 câu)</button>
+      <button onclick="practiceSubTab='essay'; renderPractice(document.getElementById('app-content')); lucide.createIcons(); renderMath(document.getElementById('app-content'))" class="px-4 py-2 rounded-xl text-sm font-semibold ${practiceSubTab==='essay'?'bg-blue-600 text-white':'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'}">Bộ đề Tự luận trọng tâm (60%)</button>
+    </div>
+    <div id="practice-body"></div>
+  `;
+
+  const body = document.getElementById('practice-body');
+  if (practiceSubTab === 'essay') {
+    body.innerHTML = `
+      <div class="space-y-4">
+        ${ESSAY_PROBLEMS.map((ep, idx) => `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+              <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">${ep.title}</h4>
+              <button onclick="const d=document.getElementById('esol-${idx}'); d.classList.toggle('hidden'); renderMath(d);" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700">Mở / Đóng lời giải</button>
+            </div>
+            <p class="text-sm text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-xl">${ep.statement}</p>
+            <div id="esol-${idx}" class="hidden mt-3 p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900 text-sm space-y-1.5">
+              ${ep.steps}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    return;
+  }
+
+  // Quiz mode selector if no active session
+  if (!quizSession) {
+    body.innerHTML = `
+      <div class="grid md:grid-cols-2 gap-4 mb-5">
+        <div class="bg-gradient-to-br from-amber-500 to-orange-600 text-white rounded-2xl p-5 shadow-md">
+          <h4 class="font-extrabold text-lg">Thi thử Giữa kỳ (20%)</h4>
+          <p class="text-xs text-amber-100 mt-1 mb-4">15 câu ngẫu nhiên thuộc Chương 1 – 3 • Thời gian: 20 phút • Chấm điểm theo Rubric CLO.</p>
+          <button onclick="startQuiz('midterm')" class="px-4 py-2 rounded-xl bg-white text-orange-700 text-xs font-bold hover:bg-amber-50">Bắt đầu thi Giữa kỳ</button>
+        </div>
+        <div class="bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-2xl p-5 shadow-md">
+          <h4 class="font-extrabold text-lg">Thi thử Tổng hợp Cuối kỳ</h4>
+          <p class="text-xs text-blue-100 mt-1 mb-4">20 câu phủ toàn bộ 6 Chương • Thời gian: 30 phút • Chấm điểm & phân tích câu sai.</p>
+          <button onclick="startQuiz('final')" class="px-4 py-2 rounded-xl bg-white text-blue-700 text-xs font-bold hover:bg-blue-50">Bắt đầu thi Tổng hợp</button>
+        </div>
+      </div>
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800">
+        <h4 class="font-bold text-sm mb-3">Hoặc luyện tập theo từng chương (xem giải thích ngay):</h4>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          ${[1,2,3,4,5,6].map(c => `
+            <button onclick="startQuiz('chapter', ${c})" class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 hover:bg-blue-50/50 dark:hover:bg-blue-950/30 text-left transition-all">
+              <div class="font-bold text-sm">Chương ${c}</div>
+              <div class="text-xs text-slate-500">5 câu hỏi chuẩn ĐH</div>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  // Active Quiz View
+  const qs = quizSession.questions;
+  let resultBanner = '';
+  if (quizSession.submitted) {
+    const correct = qs.filter(q => quizSession.answers[q.id] === q.ans).length;
+    const pct = Math.round((correct / qs.length) * 100);
+    const score10 = ((correct / qs.length) * 10).toFixed(1);
+    const rubric = getCLORubric(pct);
+    resultBanner = `
+      <div class="p-5 rounded-2xl bg-${rubric.color}-50 dark:bg-${rubric.color}-950/30 border border-${rubric.color}-200 dark:border-${rubric.color}-800 mb-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="text-xs font-bold uppercase text-${rubric.color}-600 dark:text-${rubric.color}-400">KẾT QUẢ BÀI LÀM</div>
+          <div class="text-2xl font-extrabold mt-0.5">${score10} / 10 điểm <span class="text-sm font-semibold">(${correct}/${qs.length} câu đúng • ${pct}%)</span></div>
+          <div class="text-sm font-semibold mt-1">Mức đạt Rubric CLO: <span class="underline">${rubric.label}</span></div>
+        </div>
+        <button onclick="quizSession=null; renderPractice(document.getElementById('app-content')); lucide.createIcons()" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold">Quay lại chọn đề</button>
+      </div>
+    `;
+  }
+
+  body.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 mb-4">
+      <div class="font-bold text-sm">${quizSession.title}</div>
+      <div class="flex items-center gap-3">
+        ${quizSession.timeLeft > 0 && !quizSession.submitted ? `<span id="quiz-timer" class="px-3 py-1 rounded-lg bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300 font-mono font-bold text-sm">${String(Math.floor(quizSession.timeLeft/60)).padStart(2,'0')}:${String(quizSession.timeLeft%60).padStart(2,'0')}</span>` : ''}
+        <button onclick="stopQuizTimer(); quizSession=null; renderPractice(document.getElementById('app-content')); lucide.createIcons()" class="text-xs text-slate-500 hover:text-rose-600 font-semibold">Thoát</button>
+      </div>
+    </div>
+    ${resultBanner}
+    <div class="space-y-4">
+      ${qs.map((q, idx) => {
+        const picked = quizSession.answers[q.id];
+        const showFeedback = quizSession.submitted || (quizSession.mode === 'chapter' && picked !== undefined);
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="font-semibold text-sm mb-3"><span class="text-blue-600 font-bold">Câu ${idx + 1} (C${q.ch}):</span> ${q.q}</div>
+            <div class="grid sm:grid-cols-2 gap-2.5">
+              ${q.opts.map((opt, oi) => {
+                let cls = 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800';
+                if (showFeedback) {
+                  if (oi === q.ans) cls = 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-semibold';
+                  else if (oi === picked && oi !== q.ans) cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-500 text-rose-900 dark:text-rose-200';
+                } else if (oi === picked) {
+                  cls = 'bg-blue-50 dark:bg-blue-900/40 border-blue-500 font-semibold';
+                }
+                return `<button data-qid="${q.id}" onclick="answerQuiz(${q.id}, ${oi})" class="w-full text-left p-3 rounded-xl text-sm border transition-all ${cls}">${String.fromCharCode(65+oi)}. ${opt}</button>`;
+              }).join('')}
+            </div>
+            ${showFeedback ? `<div class="mt-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs text-slate-600 dark:text-slate-300"><strong>Giải thích:</strong> ${q.exp}</div>` : ''}
+          </div>
+        `;
+      }).join('')}
+    </div>
+    ${!quizSession.submitted ? `<div class="mt-6 text-center"><button onclick="submitQuiz()" class="px-8 py-3 rounded-xl bg-blue-600 text-white font-bold text-sm hover:bg-blue-700 shadow-lg shadow-blue-500/25">Nộp bài & Chấm điểm</button></div>` : ''}
+  `;
+}
+
+// ============================================================================
+// 9. TAB 6: GRADE & CLO CALCULATOR
+// ============================================================================
+function updateGrade(k, v) {
+  let num = parseFloat(v);
+  if (isNaN(num)) num = 0;
+  num = Math.max(0, Math.min(10, num));
+  state.grades[k] = num;
+  saveState();
+  calcGradeDisplay();
+}
+
+function convertGrade(s) {
+  if (s >= 8.5) return { letter: 'A', gpa: '4.0', clo: 'Exemplary (85–100%)', color: 'emerald' };
+  if (s >= 8.0) return { letter: 'B+', gpa: '3.5', clo: 'Sufficient (70–84%)', color: 'blue' };
+  if (s >= 7.0) return { letter: 'B', gpa: '3.0', clo: 'Sufficient (70–84%)', color: 'blue' };
+  if (s >= 6.5) return { letter: 'C+', gpa: '2.5', clo: 'Developing (55–69%)', color: 'amber' };
+  if (s >= 5.5) return { letter: 'C', gpa: '2.0', clo: 'Developing (55–69%)', color: 'amber' };
+  if (s >= 5.0) return { letter: 'D+', gpa: '1.5', clo: 'Beginning (40–54%)', color: 'orange' };
+  if (s >= 4.0) return { letter: 'D', gpa: '1.0', clo: 'Beginning (40–54%)', color: 'orange' };
+  return { letter: 'F', gpa: '0.0', clo: 'Fail (<40%)', color: 'rose' };
+}
+
+function renderGrades(el) {
+  const g = state.grades;
+  el.innerHTML = `
+    <div class="grid lg:grid-cols-2 gap-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <h3 class="font-bold text-base">Nhập điểm thành phần (Thang 10)</h3>
+        <div class="grid grid-cols-2 gap-4 text-sm">
+          <label class="block">Chuyên cần (10%)
+            <input type="number" min="0" max="10" step="0.5" value="${g.cc}" oninput="updateGrade('cc',this.value)" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold" />
+          </label>
+          <label class="block">Bài tập (10%)
+            <input type="number" min="0" max="10" step="0.5" value="${g.bt}" oninput="updateGrade('bt',this.value)" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold" />
+          </label>
+          <label class="block">Giữa kỳ (20%)
+            <input type="number" min="0" max="10" step="0.5" value="${g.gk}" oninput="updateGrade('gk',this.value)" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold" />
+          </label>
+          <label class="block">Cuối kỳ – Tự luận (60%)
+            <input type="number" min="0" max="10" step="0.5" value="${g.ck}" oninput="updateGrade('ck',this.value)" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold" />
+          </label>
+        </div>
+        <div id="grade-summary" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <h3 class="font-bold text-base mb-1">Điểm Cuối kỳ (60%) tối thiểu cần đạt</h3>
+        <p class="text-xs text-slate-500 mb-4">Dựa trên điểm quá trình hiện tại của bạn (Chuyên cần + Bài tập + Giữa kỳ).</p>
+        <div id="grade-targets" class="space-y-2.5 text-sm"></div>
+      </div>
+    </div>
+  `;
+  calcGradeDisplay();
+}
+
+function calcGradeDisplay() {
+  const { cc, bt, gk, ck } = state.grades;
+  const qt = cc * 0.1 + bt * 0.1 + gk * 0.2;
+  const total = qt + ck * 0.6;
+  const res = convertGrade(total);
+
+  document.getElementById('grade-summary').innerHTML = `
+    <div class="flex items-center justify-between">
+      <div>
+        <div class="text-xs text-slate-500">ĐIỂM TỔNG KẾT HỌC PHẦN</div>
+        <div class="text-3xl font-extrabold text-${res.color}-600 dark:text-${res.color}-400">${total.toFixed(2)}</div>
+      </div>
+      <div class="text-right">
+        <div class="text-2xl font-extrabold">${res.letter} <span class="text-sm font-semibold text-slate-500">(Hệ 4: ${res.gpa})</span></div>
+        <div class="text-xs font-semibold text-${res.color}-600 dark:text-${res.color}-400">CLO: ${res.clo}</div>
+      </div>
+    </div>
+  `;
+
+  const targets = [
+    { name: 'Mục tiêu loại A (≥ 8.5)', min: 8.5 },
+    { name: 'Mục tiêu loại B (≥ 7.0)', min: 7.0 },
+    { name: 'Mục tiêu loại C (≥ 5.5)', min: 5.5 },
+    { name: 'Mục tiêu Qua môn D (≥ 4.0)', min: 4.0 }
+  ];
+  document.getElementById('grade-targets').innerHTML = targets.map(t => {
+    const need = (t.min - qt) / 0.6;
+    let badge = '';
+    if (need <= 0) badge = '<span class="text-emerald-600 font-bold">Đã chắc chắn đạt!</span>';
+    else if (need > 10) badge = '<span class="text-rose-600 font-bold">Không thể đạt (>10)</span>';
+    else badge = `<span class="font-extrabold text-blue-600 dark:text-blue-400">Cần ≥ ${need.toFixed(2)} điểm</span>`;
+    return `<div class="flex justify-between items-center p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><span>${t.name}</span>${badge}</div>`;
+  }).join('');
+}
+
+// ============================================================================
+// 10. INITIALIZATION
+// ============================================================================
+window.addEventListener('resize', () => {
+  if (state.activeTab === 'labs') {
+    if (state.activeLab === 1) resetCol();
+    else if (state.activeLab === 2) drawThermo();
+    else if (state.activeLab === 3 && state.lab3Mode === 'electro') {
+      const c = document.getElementById('canvas-electro');
+      if (c) { c.width = c.clientWidth; c.height = c.clientHeight; drawElectro(); }
+    } else if (state.activeLab === 3 && state.lab3Mode === 'circuit') drawPGraph();
+  }
+});
+
+window.onload = function () {
+  applyTheme();
+  updateSidebarProgress();
+  switchTab(state.activeTab || 'dashboard');
+};
+</script>
+</body>
+</html>
